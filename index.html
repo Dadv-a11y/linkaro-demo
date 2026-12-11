@@ -1213,7 +1213,227 @@
           white-space: nowrap;
         }
       }
-    </style>
+    /* ===== Linkaro demo : application (créateur / entreprise / admin) ===== */
+#app{display:none;min-height:100vh}
+body.in-app #home{display:none}
+body.in-app #app{display:block}
+#app *{box-sizing:border-box}
+#app h1,#app h2,#app h3,#app h4,#app p{margin:0}
+#app button{font-family:inherit}
+.mu{color:var(--mu)}
+.sm{font-size:.82rem}
+.xs{font-size:.72rem}
+.b{font-weight:700}
+.row{display:flex;align-items:center;gap:10px}
+.wrap{flex-wrap:wrap}
+.sp{flex:1;min-width:0}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hide{display:none!important}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.f{fill:currentColor;stroke:none}
+
+/* Shell */
+.shell{display:grid;grid-template-columns:262px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--bd);background:var(--sf);display:flex;flex-direction:column;padding:14px 10px;overflow:auto;z-index:70}
+.side .lg{padding:6px 10px 14px}
+.side .grp{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:14px 12px 6px}
+.nv{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--tx);font-size:.9rem;font-weight:500;cursor:pointer;border:0;background:transparent;width:100%;text-align:left;position:relative;transition:background .2s}
+.nv:hover:not(.off){background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.nv.on{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--tx);font-weight:700}
+.nv.off{opacity:.55;cursor:default}
+.nv .tag{margin-left:auto;font-size:.62rem;color:var(--mu);font-weight:500}
+.nv .cnt{margin-left:auto;background:#ff5f57;color:#fff;border-radius:99px;font-size:.66rem;font-weight:700;padding:1px 7px}
+.side .foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:6px}
+.userbtn{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;width:100%;text-align:left}
+.userbtn:hover{border-color:var(--ac)}
+.mcol{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:40;height:60px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+.topbar .burger{display:none}
+.content{padding:28px;max-width:1120px;width:100%;margin:0 auto}
+.scrim{display:none}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;left:-290px;top:0;width:270px;transition:left .25s;box-shadow:var(--sh)}
+  .side.open{left:0}
+  .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
+  .topbar .burger{display:inline-flex}
+  .content{padding:18px 16px}
+  .topbar{padding:0 12px}
+}
+
+/* Controls */
+.rolesel{appearance:none;-webkit-appearance:none;background:color-mix(in srgb,var(--ac) 12%,var(--sf));border:1px solid var(--ac);color:var(--tx);font:600 .85rem Inter,sans-serif;padding:9px 30px 9px 12px;border-radius:12px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;max-width:210px}
+.rolesel option{color:#111;background:#fff}
+.hdr .rolesel{padding:9px 28px 9px 10px}
+.in{width:100%;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:500 .92rem Inter,sans-serif;outline:0;transition:border-color .2s,box-shadow .2s}
+.in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--gg)}
+select.in{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
+select.in option{color:#111;background:#fff}
+label.lb{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:600;color:var(--mu)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+input[type=checkbox]{accent-color:var(--ac);width:17px;height:17px;flex:none}
+.btn.sm2{padding:7px 12px;font-size:.8rem;border-radius:10px}
+.btn.dg{border-color:#ff5f57;color:#ff5f57}
+.btn.dg:hover{background:#ff5f5714;border-color:#ff5f57}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn.lg2{padding:14px 20px;font-size:1rem;justify-content:center;width:100%}
+.btn.pr{justify-content:flex-start}
+
+/* Cards & bits */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:20px;min-width:0}
+.card.dash{border-style:dashed;background:transparent}
+.card h3{font-size:1.02rem;font-weight:700}
+.card .hd2{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gauto{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
+@media(max-width:520px){.g3,.g4{grid-template-columns:1fr 1fr}.gauto{grid-template-columns:1fr}}
+.pgh{margin-bottom:22px}
+.pgh h1{font-size:1.65rem;font-weight:800;letter-spacing:-.02em}
+.pgh p{color:var(--mu)}
+.kpi{padding:16px 18px}
+.kpi small{display:block;color:var(--mu);font-size:.76rem;font-weight:600}
+.kpi b{display:block;font-size:1.65rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:2px}
+.kpi em{font-style:normal;font-size:.74rem;font-weight:700;color:var(--ac)}
+.kpi em.dn{color:#ff5f57}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--bd) 70%,transparent);color:var(--tx);white-space:nowrap}
+.badge.ok{background:color-mix(in srgb,var(--ac) 16%,transparent);color:color-mix(in srgb,var(--ac) 70%,var(--tx))}
+.badge.wa{background:#febc2e26;color:#b97d00}
+.badge.er{background:#ff5f5720;color:#e03a31}
+.badge.vi{background:color-mix(in srgb,var(--ac2) 16%,transparent);color:var(--ac2)}
+.badge .ico{width:13px;height:13px}
+.alert{display:flex;gap:10px;align-items:flex-start;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:12px;padding:12px 14px;font-size:.88rem}
+.alert.wa{border-color:#febc2e88;background:#febc2e1c}
+.alert.er{border-color:#ff5f5788;background:#ff5f571a}
+.alert .ico{margin-top:2px}
+.bar2{height:7px;border-radius:99px;background:color-mix(in srgb,var(--bd) 90%,transparent);overflow:hidden}
+.bar2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 40%,var(--ac2)));width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.mrow{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;font-size:.8rem;margin:7px 0}
+.mrow span:last-child{text-align:right;font-weight:700}
+.av2{position:relative;display:inline-block;border-radius:50%;overflow:hidden;flex:none;background:var(--bd)}
+.av2 .ph::after{display:none}
+.av2.sq{border-radius:14px}
+.nlogo{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;color:#fff}
+.nlogo .ico{width:55%;height:55%}
+.nl-tiktok{background:#111}
+.nl-instagram{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)}
+.nl-youtube{background:#e62117}
+.nl-facebook{background:#1877f2}
+.nl-snapchat{background:#f7d900;color:#111}
+.nl-google{background:#fff;color:#4285f4;border:1px solid var(--bd)}
+.nl-dev{background:var(--ac2)}
+.tier{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:4px 11px;border-radius:99px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2))}
+.tier.t0{--h1:#9aa0a6;--h2:#4a4f55}.tier.t1{--h1:#1fbf8d;--h2:#0a5c45}.tier.t2{--h1:#3bb5a6;--h2:#1d5f6b}.tier.t3{--h1:#a78bfa;--h2:#4c1d95}.tier.t4{--h1:#f5c451;--h2:#8a5a10}
+.score-big{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:99px;padding:6px 12px;font-size:.8rem;font-weight:600;cursor:pointer;background:transparent;color:var(--tx);transition:all .2s}
+.chip:hover{border-color:var(--ac)}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.spark{width:100%;height:46px;display:block}
+.stat2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat2 div{background:color-mix(in srgb,var(--bd) 45%,transparent);border-radius:12px;padding:10px 12px}
+.stat2 small{display:block;font-size:.7rem;color:var(--mu);font-weight:600}
+.stat2 b{font-size:1.12rem;font-weight:800}
+.stat2 em{font-style:normal;font-size:.7rem;color:var(--ac);font-weight:700;margin-left:4px}
+.vid{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}
+.vid:first-child{border-top:0}
+.thumb{width:54px;height:70px;border-radius:10px;background:linear-gradient(150deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;font-size:1.35rem;position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.thumb u{position:absolute;right:4px;bottom:3px;z-index:1;font-size:.58rem;color:#fff;text-decoration:none;font-weight:700}
+.vid .tt{font-size:.84rem;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid .vk{font-size:.7rem;color:var(--mu);margin-top:3px}
+.vid .nums{font-size:.74rem;text-align:right;line-height:1.5}
+.vid .nums b{font-size:.84rem}
+.rank{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--ac);color:var(--on);font-size:.66rem;font-weight:800;align-items:center;justify-content:center;margin-right:6px;flex:none}
+
+/* Auth shell */
+.authwrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;position:relative;background:radial-gradient(60% 50% at 50% 0,var(--gl),transparent 70%),radial-gradient(40% 40% at 90% 100%,var(--gg),transparent 70%),var(--bg)}
+.authtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:10px}
+.authcard{width:100%;max-width:440px;background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:28px;box-shadow:var(--sh);animation:fd .5s both}
+.authcard h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.authcard>p.mu{margin:6px 0 20px;font-size:.92rem}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:99px;background:var(--bd)}
+.steps i.on{background:var(--ac)}
+.provbtn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx);font:600 .98rem Inter,sans-serif;cursor:pointer;transition:all .2s}
+.provbtn:hover{border-color:var(--ac);transform:translateY(-1px)}
+.provbtn span.t{flex:1;text-align:center}
+.divl{display:flex;align-items:center;gap:10px;font-size:.72rem;color:var(--mu);margin:12px 0}
+.divl::before,.divl::after{content:"";flex:1;height:1px;background:var(--bd)}
+.netrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd);flex-wrap:wrap}
+.netrow:first-of-type{border-top:0}
+
+/* Modal / toast */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 14px;animation:fd .25s both}
+.mbox{background:var(--bg);border:1px solid var(--bd);border-radius:20px;width:100%;max-width:560px;padding:24px;box-shadow:var(--sh);position:relative}
+.mbox.wide{max-width:900px}
+.mclose{position:absolute;top:14px;right:14px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:.88rem;font-weight:600;z-index:300;box-shadow:var(--sh);animation:fd .3s both;max-width:92vw}
+.opt{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--bd);border-radius:12px;cursor:pointer;margin-bottom:8px;transition:border-color .2s}
+.opt:hover{border-color:var(--ac)}
+.opt.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,transparent)}
+.opt input{accent-color:var(--ac)}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:rot .7s linear infinite;display:inline-block}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* Dashboard */
+.profhead{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.profhead .scorebox{min-width:230px}
+@media(max-width:760px){.profhead{grid-template-columns:auto 1fr}.profhead .scorebox{grid-column:1/-1}}
+.netcard .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cities p{display:grid;grid-template-columns:90px 1fr 38px;gap:10px;align-items:center;font-size:.82rem;margin:8px 0}
+
+/* Brand search */
+.sgrid{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr}}
+.fpanel{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px}
+@media(max-width:900px){.fpanel{position:static}}
+.fpanel .flt{display:flex;flex-wrap:wrap;gap:6px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cc{cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column;gap:12px;position:relative}
+.cc:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--ac)}
+.cc .match{position:absolute;top:14px;right:14px;font-weight:800;font-size:.82rem;color:var(--ac)}
+.cc .favb{position:absolute;bottom:14px;right:14px;border:0;background:transparent;color:var(--mu);cursor:pointer;padding:4px}
+.cc .favb.on{color:#ff4d6d}
+.cc .favb.on .ico{fill:#ff4d6d}
+.cc .nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.cc .nums b{display:block;font-size:.98rem}
+.cc .nums small{font-size:.66rem;color:var(--mu)}
+.searchbar{position:relative}
+.searchbar .ico{position:absolute;left:12px;top:50%;translate:0 -50%;color:var(--mu)}
+.searchbar .in{padding-left:38px;font-size:1rem;padding-top:12px;padding-bottom:12px}
+
+/* Tables (admin) */
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);padding:10px 12px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.tbl td{padding:12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.tbl tr.rl2{cursor:pointer}
+.tbl tr.rl2:hover td{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.tblw{overflow-x:auto;margin:0 -8px}
+@media(max-width:700px){.hm{display:none}}
+.dl{display:grid;gap:14px;font-size:.88rem}
+.dl dt{color:var(--mu);font-size:.78rem}
+.dl dd{margin:2px 0 0}
+.feed li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--bd);font-size:.86rem;list-style:none}
+.feed{margin:0;padding:0}
+.feed li:first-child{border-top:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none}
+.dot.warn{background:#febc2e}.dot.critical{background:#ff5f57}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px}
+.bars i{flex:1;background:linear-gradient(180deg,var(--ac),color-mix(in srgb,var(--ac) 30%,var(--ac2)));border-radius:4px 4px 0 0;min-height:2px;position:relative;transition:height .6s}
+.bars i:hover{filter:brightness(1.15)}
+.bars i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;translate:-50% -4px;background:var(--tx);color:var(--bg);font-size:.66rem;padding:2px 6px;border-radius:6px;white-space:nowrap;font-style:normal}
+.funnel .fr{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;margin:12px 0;font-size:.86rem}
+@media(max-width:600px){.funnel .fr{grid-template-columns:100px 1fr 70px}}
+.demo-note{font-size:.72rem;color:var(--mu);text-align:center;margin-top:18px}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.84rem}
+
+.ico .f{fill:currentColor;stroke:none}
+.mbox{padding-top:44px}
+
+</style>
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -1239,7 +1459,7 @@
       </symbol>
     </svg>
 
-    <header class="hdr">
+    <div id="home"><header class="hdr">
       <div class="w hd">
         <a href="#top" class="lg" aria-label="Linkaro"
           ><svg><use href="#g" /></svg><span>LINK<b>ARO</b></span></a
@@ -1248,9 +1468,9 @@
           <a href="#creators" data-i="n1"></a><a href="#brands" data-i="n2"></a
           ><a href="#how" data-i="n3"></a>
         </nav>
-        <div class="act">
-          <a class="btn" href="#about" data-i="jc"></a
-          ><a class="btn p" href="#about" data-i="fc"></a>
+        <div class="act"><select class="rolesel" data-rolesel aria-label="Role"></select>
+          <a class="btn" href="#/connexion" data-i="jc"></a
+          ><a class="btn p" href="#/entreprise" data-i="fc"></a>
           <button class="btn ic js-l" aria-label="Language">FR</button
           ><button class="btn ic js-t" aria-label="Theme">☾</button>
           <button
@@ -1267,13 +1487,13 @@
         <a class="l" href="#creators" data-i="n1"></a
         ><a class="l" href="#brands" data-i="n2"></a
         ><a class="l" href="#how" data-i="n3"></a>
-        <div class="row">
+        <div class="row"><select class="rolesel" data-rolesel aria-label="Role"></select>
           <button class="btn js-l" aria-label="Language">FR</button
           ><button class="btn js-t" aria-label="Theme">☾</button>
         </div>
         <div class="row">
-          <a class="btn" href="#about" data-i="jc"></a
-          ><a class="btn p" href="#about" data-i="fc"></a>
+          <a class="btn" href="#/connexion" data-i="jc"></a
+          ><a class="btn p" href="#/entreprise" data-i="fc"></a>
         </div>
       </div>
     </header>
@@ -1286,9 +1506,9 @@
             <p class="tg hu" style="--d: 0.15s" data-i="tg"></p>
             <p class="ds hu" style="--d: 0.28s" data-i="ds"></p>
             <div class="cb hu" style="--d: 0.4s">
-              <a class="btn p" href="#about"
+              <a class="btn p" href="#/entreprise"
                 ><span data-i="fc"></span><i>→</i></a
-              ><a class="btn" href="#about" data-i="jc"></a>
+              ><a class="btn" href="#/connexion" data-i="jc"></a>
             </div>
           </div>
           <div class="hu" style="--d: 0.3s">
@@ -1603,8 +1823,8 @@
           <div class="cta rv">
             <h2 data-i="ct"></h2>
             <div class="cb" style="margin-top: 28px">
-              <a class="btn p" href="#top"><span data-i="jl"></span><i>→</i></a
-              ><a class="btn" href="#creators" data-i="fc"></a>
+              <a class="btn p" href="#/connexion"><span data-i="jl"></span><i>→</i></a
+              ><a class="btn" href="#/entreprise" data-i="fc"></a>
             </div>
           </div>
         </div>
@@ -1638,7 +1858,8 @@
         </div>
         <p class="rt" data-i="rt"></p>
       </div>
-    </footer>
+    </footer></div>
+<div id="app"></div>
 
     <script>
       var D = {
@@ -1897,5 +2118,826 @@
         io.observe(m);
       });
     </script>
-  </body>
+  <script>
+/* ===== Linkaro demo : i18n, données fictives, score ===== */
+(function () {
+"use strict";
+var APP = window.APP = {};
+var cur = function () { return window.L === "en" ? "en" : "fr"; };
+
+/* ---------- i18n ---------- */
+var T = {
+fr: {
+  role_visitor: "Visiteur", role_creator: "Créateur", role_brand: "Entreprise", role_admin: "Admin",
+  demo: "Démo", soon: "Bientôt", back_site: "Retour au site", sign_out: "Se déconnecter",
+  /* auth */
+  welcome: "Bienvenue !", signin_sub: "Pas de mot de passe : connecte le réseau où tu publies le plus. Ton profil se remplit tout seul.",
+  continue_with: "Continuer avec {x}", test_account: "Compte de test", dev: "développement",
+  signin_legal: "En continuant, tu autorises Linkaro à lire ton profil et tes statistiques publiques, en lecture seule. Voir les <a href=\"#/x\" data-x=\"conditions\">conditions</a> et la <a href=\"#/x\" data-x=\"confidentialite\">politique de confidentialité</a>.",
+  consent_title: "Autoriser Linkaro ?", consent_sub: "{x} va partager ton profil et tes statistiques publiques avec Linkaro, en lecture seule. Linkaro ne publiera rien à ta place.",
+  consent_pick: "Démo : choisis un profil fictif à connecter", consent_ok: "Autoriser", consent_cancel: "Annuler", redirecting: "Redirection…",
+  p_awa: "Petit compte très engagé", p_junior: "Gros compte, engagement moyen", p_lydie: "Petit compte, engagement suspect",
+  fol: "abonnés", fol_s: "abonnés", step_of: "Étape {a} sur {b}",
+  hello_name: "Bienvenue, {x} !", onb_sub: "Ton compte est créé. Une dernière étape avant d'accéder à ton espace.",
+  adult: "J'ai 18 ans ou plus.", terms: "J'accepte les <a href=\"#/x\" data-x=\"conditions\">conditions d'utilisation</a> et la <a href=\"#/x\" data-x=\"confidentialite\">politique de confidentialité</a>.",
+  access_space: "Accéder à mon espace", under18: "J'ai moins de 18 ans", minor_title: "Linkaro est réservé aux 18 ans et plus", minor_text: "Ton compte et ses données ont été supprimés. Tu pourras revenir dès tes 18 ans.", back_signin: "Retour à la connexion",
+  prof_title: "Trois petites questions", prof_sub: "Le strict minimum. Le reste de ton profil se complète tout seul.", f_handle: "Nom de créateur / pseudo", f_country: "Pays", f_city: "Ville", f_birth: "Date de naissance", url_hint: "Ton profil public : linkaro.com/",
+  next: "Continuer", finish: "Terminer et voir mon espace",
+  net_title: "Où publies-tu ?", net_sub: "Connecte tes réseaux pour des statistiques vérifiées, ou ajoute juste le lien.", connect: "Connecter", add_link: "Juste ajouter le lien", add: "Ajouter", link_ph: "Lien ou @pseudo (facultatif)",
+  verified: "Vérifié", declared: "Déclaré", ig_tip: "Instagram : il faut un compte professionnel. <u>Comment passer en compte professionnel ?</u>",
+  connected_via: "Connecté", skip_hint: "Tu pourras ajouter d'autres réseaux plus tard.",
+  /* creator space */
+  nav_activity: "Mon activité", nav_dash: "Tableau de bord", nav_networks: "Mes réseaux", nav_kit: "Media kit", nav_brands: "Marques", nav_opps: "Opportunités", nav_collabs: "Collaborations", nav_docs: "Documents", nav_settings: "Paramètres",
+  hello: "Bonjour {x} 👋", your_space: "Voici ton espace créateur.", add2: "Ajoute un deuxième réseau (ou, bientôt, ton numéro WhatsApp) pour ne jamais perdre l'accès à ton compte.",
+  creator_score: "Creator Score", global_score: "Score global", of1000: "/1000", reliability: "Fiabilité des données", all_verified: "Données vérifiées", some_declared: "Partiellement déclarées",
+  tot_fol: "Abonnés (tous réseaux)", avg_er: "Engagement moyen", med_views: "Vues médianes", best_vid: "Meilleure vidéo",
+  see_as_brand: "Voir mon profil côté marques", my_networks: "Mes réseaux", my_networks_sub: "Statistiques lues directement chez le réseau, en lecture seule. Calculées sur les 20 dernières publications.",
+  connected_on: "Connecté le {x}", declared_on: "Déclaré le {x}", followers: "Abonnés", engagement: "Engagement", views_med: "Vues médianes", inter_med: "Interactions médianes",
+  er_views: "sur les vues", er_fol: "par abonné", last30: "30 derniers jours", top5: "Top 5 des vidéos", likes: "likes", comments: "commentaires", shares: "partages", saves: "enregistrements", views: "vues",
+  net_index: "Indice du réseau", declared_msg: "Chiffres déclarés, non vérifiés. Connecte ce réseau pour afficher tes statistiques et tes meilleures vidéos.",
+  breakdown: "Détail du score", perf: "Performance", reach: "Portée", quality: "Qualité", regular: "Régularité",
+  score_note: "Le score se calcule toujours avec son détail : 40 % performance, 25 % portée, 20 % qualité, 15 % régularité.",
+  audience: "Audience par ville", add_network: "Ajouter un réseau", no_other: "Aucun autre réseau disponible pour le moment.", added_ok: "Réseau ajouté : statistiques en cours de lecture.",
+  alert_high_t: "Engagement anormalement élevé", alert_high: "Ton taux d'engagement est {r}× supérieur à la moyenne de ta catégorie sur {n}. Concours, groupes d'engagement ou vidéo virale ? Les marques verront une alerte « à vérifier » tant que ce n'est pas expliqué.",
+  alert_low_t: "Engagement anormalement bas", alert_low: "Ton engagement est très inférieur à la moyenne de ta catégorie sur {n} : abonnés inactifs ou achetés ?",
+  tiers: ["STARTER", "RISING", "PRO", "PRO ELITE", "TOP CREATOR"],
+  /* brand */
+  nav_discover: "Découvrir", nav_campaigns: "Campagnes", nav_creators: "Créateurs", nav_messages: "Messages", nav_analytics: "Analytiques",
+  brand_title: "Trouver un créateur", brand_sub: "Filtrez par secteur, réseau, localisation, budget et objectif. Les données sont fictives.",
+  search_ph: "Rechercher un créateur, un pseudo, une ville…", matches: "Correspondances", avg_er_k: "Engagement moy.", budget_fit: "Adéquation budget",
+  f_niche: "Secteur", f_net: "Réseau", f_loc: "Localisation", f_budget: "Budget par vidéo", f_goal: "Objectif", f_size: "Taille d'audience", f_minER: "Engagement minimum", f_minScore: "Score minimum", f_verif: "Données vérifiées uniquement", f_favs: "Mes favoris uniquement", f_sort: "Trier par", reset: "Réinitialiser",
+  all: "Tous", all_f: "Toutes", up_to: "jusqu'à {x}", no_limit: "illimité",
+  g_aware: "Notoriété", g_eng: "Engagement", g_conv: "Conversion",
+  sz_nano: "Nano (< 10 K)", sz_micro: "Micro (10–100 K)", sz_mid: "Moyen (100–500 K)", sz_macro: "Macro (500 K +)",
+  s_match: "Pertinence", s_score: "Score", s_er: "Engagement", s_fol: "Abonnés", s_price: "Prix (croissant)",
+  more: "Voir plus", none_found: "Aucun créateur ne correspond. Élargissez vos filtres.", of_n: "{a} sur {b}",
+  per_video: "par vidéo", match_lbl: "pertinence",
+  niche_beauty: "Beauté", niche_fashion: "Mode", niche_lifestyle: "Lifestyle", niche_tech: "Tech", niche_auto: "Auto", niche_food: "Cuisine", niche_business: "Business", niche_humor: "Humour", niche_fitness: "Fitness",
+  fav_add: "Ajouter aux favoris", fav_rm: "Retirer des favoris", contact: "Contacter", contact_sent: "Demande envoyée à {x}. (Démo : aucun message réel n'est envoyé.)", invite: "Inviter à une campagne", invite_sent: "{x} ajouté à votre campagne (démo).",
+  price_est: "Tarif estimé", price_note: "Estimation selon l'audience et le score, en FCFA.", top_vids: "Meilleures vidéos", flag_check: "À vérifier", updated: "Mis à jour il y a {x} h", close: "Fermer",
+  /* admin */
+  adm_overview: "Vue d'ensemble", adm_metrics: "Indicateurs", adm_creators: "Créateurs", adm_audit: "Journal d'audit", adm_security: "Sécurité", adm_logs: "Journaux", adm_jobs: "Tâches de fond", adm_team: "Équipe", grp_pilot: "Pilotage", grp_tech: "Technique", grp_team: "Équipe",
+  staff_role: "Rôle d'équipe", r_superadmin: "Superadmin", r_ops: "Pilotage", r_support: "Support", r_tech: "Technique",
+  ov_sub: "Ce qui se passe sur Linkaro, en un coup d'œil.", k_creators: "Créateurs", k_new7: "Nouveaux (7 jours)", k_nets: "Réseaux connectés", k_done: "Inscriptions terminées", k_alerts: "Alertes sécurité (24 h)",
+  recent: "Activité récente", rec_sec: "Événements de sécurité", no_perm: "Votre rôle n'a pas accès à cette section.", none_yet: "Rien à signaler.",
+  period: "Période", d7: "7 jours", d30: "30 jours", d90: "90 jours", funnel: "Parcours d'inscription", f_created: "Comptes créés", f_done: "Inscription terminée", f_two: "2 réseaux ou plus", signups_day: "Inscriptions par jour", signups_week: "Inscriptions par semaine", by_net: "Répartition par réseau", by_niche: "Répartition par secteur",
+  search_name: "Rechercher par nom", c_creator: "Créateur", c_networks: "Réseaux", c_joined: "Inscrit le", c_status: "Statut", c_last: "Dernière connexion", active: "Actif", suspended: "Suspendu", all_status: "Tous les statuts", all_nets: "Tous les réseaux", prev: "Précédent", nextp: "Suivant", total_n: "{x} créateurs",
+  joined_on: "Inscrit le {x}", suspend: "Suspendre", reactivate: "Réactiver", export: "Exporter les données", del: "Supprimer", info: "Informations", email: "E-mail", reveal: "Afficher", adult_c: "18 ans ou plus", confirmed_on: "Confirmé le {x}", terms_c: "Conditions d'utilisation", v_accepted: "Version {v}, acceptées le {x}", last_login: "Dernière connexion", no_email: "Aucune adresse (compte sans e-mail)",
+  nets_connected: "Réseaux connectés", no_tokens: "Les tokens ne sont jamais affichés.", stats_card: "Statistiques et Indice Linkaro", history: "Historique", history_sub: "Extrait du journal d'audit pour ce créateur.", reason: "Motif", by_creator: "Créateur", by_system: "Système", by_staff: "Équipe",
+  confirm_del: "Supprimer définitivement {x} ?", confirm_del_t: "Droit à l'effacement : toutes les données du créateur seront supprimées. Cette action est irréversible.", confirm: "Confirmer", cancel: "Annuler",
+  done_susp: "Créateur suspendu.", done_react: "Créateur réactivé.", done_del: "Créateur supprimé.", done_exp: "Export téléchargé.",
+  team_title: "Membres et invitations", team_sub: "Qui peut accéder à l'administration, et avec quel rôle.", members: "Membres ({x})", invitations: "Invitations en attente ({x})", invite_member: "Inviter un membre", inv_email: "Adresse e-mail", inv_role: "Rôle", inv_send: "Envoyer l'invitation", inv_done: "Invitation envoyée (démo).", mfa: "2FA active", expires: "expire le {x}", you: "vous",
+  adm_soon_t: "Cette page arrive bientôt", adm_soon: "Elle fait partie de la feuille de route de l'administration.",
+  ev_created: "a créé son compte", ev_net: "a connecté {x}", ev_terms: "a accepté les conditions", ev_login: "s'est connecté", ev_susp: "a été suspendu", ev_adult: "a confirmé avoir 18 ans ou plus",
+  sec_1: "Plusieurs échecs de connexion consécutifs", sec_2: "Jeton d'invitation expiré utilisé", sec_3: "Limite de requêtes dépassée (API)",
+  legal_demo: "Page non incluse dans la démo.", demo_note: "Démo interactive : données fictives, aucun envoi réel.",
+  home_ok: "Retour à la vitrine"
+},
+en: {
+  role_visitor: "Visitor", role_creator: "Creator", role_brand: "Brand", role_admin: "Admin",
+  demo: "Demo", soon: "Soon", back_site: "Back to site", sign_out: "Sign out",
+  welcome: "Welcome!", signin_sub: "No password: connect the network where you post the most. Your profile fills itself in.",
+  continue_with: "Continue with {x}", test_account: "Test account", dev: "development",
+  signin_legal: "By continuing, you allow Linkaro to read your profile and public statistics, read-only. See the <a href=\"#/x\" data-x=\"conditions\">terms</a> and the <a href=\"#/x\" data-x=\"confidentialite\">privacy policy</a>.",
+  consent_title: "Allow Linkaro?", consent_sub: "{x} will share your profile and public statistics with Linkaro, read-only. Linkaro will never post on your behalf.",
+  consent_pick: "Demo: pick a fictional profile to connect", consent_ok: "Allow", consent_cancel: "Cancel", redirecting: "Redirecting…",
+  p_awa: "Small, highly engaged account", p_junior: "Big account, average engagement", p_lydie: "Small account, suspicious engagement",
+  fol: "followers", fol_s: "followers", step_of: "Step {a} of {b}",
+  hello_name: "Welcome, {x}!", onb_sub: "Your account is created. One last step before you reach your space.",
+  adult: "I am 18 or older.", terms: "I accept the <a href=\"#/x\" data-x=\"conditions\">terms of use</a> and the <a href=\"#/x\" data-x=\"confidentialite\">privacy policy</a>.",
+  access_space: "Go to my space", under18: "I am under 18", minor_title: "Linkaro is for people aged 18 and over", minor_text: "Your account and its data have been deleted. You can come back when you turn 18.", back_signin: "Back to sign-in",
+  prof_title: "Three quick questions", prof_sub: "The bare minimum. The rest of your profile fills itself in.", f_handle: "Creator name / handle", f_country: "Country", f_city: "City", f_birth: "Date of birth", url_hint: "Your public profile: linkaro.com/",
+  next: "Continue", finish: "Finish and open my space",
+  net_title: "Where do you post?", net_sub: "Connect your networks for verified statistics, or just add the link.", connect: "Connect", add_link: "Just add the link", add: "Add", link_ph: "Link or @handle (optional)",
+  verified: "Verified", declared: "Declared", ig_tip: "Instagram: you need a professional account. <u>How to switch to a professional account?</u>",
+  connected_via: "Connected", skip_hint: "You can add more networks later.",
+  nav_activity: "My activity", nav_dash: "Dashboard", nav_networks: "My networks", nav_kit: "Media kit", nav_brands: "Brands", nav_opps: "Opportunities", nav_collabs: "Collaborations", nav_docs: "Documents", nav_settings: "Settings",
+  hello: "Hello {x} 👋", your_space: "This is your creator space.", add2: "Add a second network (or, soon, your WhatsApp number) so you never lose access to your account.",
+  creator_score: "Creator Score", global_score: "Overall score", of1000: "/1000", reliability: "Data reliability", all_verified: "Verified data", some_declared: "Partly declared",
+  tot_fol: "Followers (all networks)", avg_er: "Avg. engagement", med_views: "Median views", best_vid: "Best video",
+  see_as_brand: "See my profile as brands do", my_networks: "My networks", my_networks_sub: "Statistics read directly from each network, read-only. Computed on the last 20 posts.",
+  connected_on: "Connected on {x}", declared_on: "Declared on {x}", followers: "Followers", engagement: "Engagement", views_med: "Median views", inter_med: "Median interactions",
+  er_views: "per view", er_fol: "per follower", last30: "Last 30 days", top5: "Top 5 videos", likes: "likes", comments: "comments", shares: "shares", saves: "saves", views: "views",
+  net_index: "Network index", declared_msg: "Declared figures, not verified. Connect this network to show your statistics and best videos.",
+  breakdown: "Score breakdown", perf: "Performance", reach: "Reach", quality: "Quality", regular: "Consistency",
+  score_note: "The score always comes with its breakdown: 40% performance, 25% reach, 20% quality, 15% consistency.",
+  audience: "Audience by city", add_network: "Add a network", no_other: "No other network available for now.", added_ok: "Network added: statistics are being read.",
+  alert_high_t: "Unusually high engagement", alert_high: "Your engagement rate is {r}× higher than your category average on {n}. Giveaway, engagement pod or viral video? Brands will see a “to check” flag until it is explained.",
+  alert_low_t: "Unusually low engagement", alert_low: "Your engagement is far below your category average on {n}: inactive or purchased followers?",
+  tiers: ["STARTER", "RISING", "PRO", "PRO ELITE", "TOP CREATOR"],
+  nav_discover: "Discover", nav_campaigns: "Campaigns", nav_creators: "Creators", nav_messages: "Messages", nav_analytics: "Analytics",
+  brand_title: "Find a creator", brand_sub: "Filter by industry, network, location, budget and goal. Data is fictional.",
+  search_ph: "Search a creator, a handle, a city…", matches: "Matches", avg_er_k: "Avg. engagement", budget_fit: "Budget fit",
+  f_niche: "Industry", f_net: "Network", f_loc: "Location", f_budget: "Budget per video", f_goal: "Goal", f_size: "Audience size", f_minER: "Minimum engagement", f_minScore: "Minimum score", f_verif: "Verified data only", f_favs: "My favorites only", f_sort: "Sort by", reset: "Reset",
+  all: "All", all_f: "All", up_to: "up to {x}", no_limit: "unlimited",
+  g_aware: "Awareness", g_eng: "Engagement", g_conv: "Conversion",
+  sz_nano: "Nano (< 10 K)", sz_micro: "Micro (10–100 K)", sz_mid: "Mid (100–500 K)", sz_macro: "Macro (500 K +)",
+  s_match: "Relevance", s_score: "Score", s_er: "Engagement", s_fol: "Followers", s_price: "Price (low to high)",
+  more: "Show more", none_found: "No creator matches. Try widening your filters.", of_n: "{a} of {b}",
+  per_video: "per video", match_lbl: "match",
+  niche_beauty: "Beauty", niche_fashion: "Fashion", niche_lifestyle: "Lifestyle", niche_tech: "Tech", niche_auto: "Auto", niche_food: "Food", niche_business: "Business", niche_humor: "Comedy", niche_fitness: "Fitness",
+  fav_add: "Add to favorites", fav_rm: "Remove from favorites", contact: "Contact", contact_sent: "Request sent to {x}. (Demo: no real message is sent.)", invite: "Invite to a campaign", invite_sent: "{x} added to your campaign (demo).",
+  price_est: "Estimated rate", price_note: "Estimate based on audience and score, in FCFA.", top_vids: "Best videos", flag_check: "To check", updated: "Updated {x} h ago", close: "Close",
+  adm_overview: "Overview", adm_metrics: "Metrics", adm_creators: "Creators", adm_audit: "Audit log", adm_security: "Security", adm_logs: "Logs", adm_jobs: "Background jobs", adm_team: "Team", grp_pilot: "Operations", grp_tech: "Technical", grp_team: "Team",
+  staff_role: "Team role", r_superadmin: "Superadmin", r_ops: "Operations", r_support: "Support", r_tech: "Technical",
+  ov_sub: "What is happening on Linkaro, at a glance.", k_creators: "Creators", k_new7: "New (7 days)", k_nets: "Connected networks", k_done: "Completed sign-ups", k_alerts: "Security alerts (24 h)",
+  recent: "Recent activity", rec_sec: "Security events", no_perm: "Your role has no access to this section.", none_yet: "Nothing to report.",
+  period: "Period", d7: "7 days", d30: "30 days", d90: "90 days", funnel: "Sign-up funnel", f_created: "Accounts created", f_done: "Sign-up completed", f_two: "2 networks or more", signups_day: "Sign-ups per day", signups_week: "Sign-ups per week", by_net: "Breakdown by network", by_niche: "Breakdown by industry",
+  search_name: "Search by name", c_creator: "Creator", c_networks: "Networks", c_joined: "Joined", c_status: "Status", c_last: "Last sign-in", active: "Active", suspended: "Suspended", all_status: "All statuses", all_nets: "All networks", prev: "Previous", nextp: "Next", total_n: "{x} creators",
+  joined_on: "Joined on {x}", suspend: "Suspend", reactivate: "Reactivate", export: "Export data", del: "Delete", info: "Information", email: "Email", reveal: "Show", adult_c: "18 or older", confirmed_on: "Confirmed on {x}", terms_c: "Terms of use", v_accepted: "Version {v}, accepted on {x}", last_login: "Last sign-in", no_email: "No address (account without email)",
+  nets_connected: "Connected networks", no_tokens: "Tokens are never displayed.", stats_card: "Statistics and Linkaro Index", history: "History", history_sub: "Extract from the audit log for this creator.", reason: "Reason", by_creator: "Creator", by_system: "System", by_staff: "Team",
+  confirm_del: "Permanently delete {x}?", confirm_del_t: "Right to erasure: all of the creator's data will be deleted. This cannot be undone.", confirm: "Confirm", cancel: "Cancel",
+  done_susp: "Creator suspended.", done_react: "Creator reactivated.", done_del: "Creator deleted.", done_exp: "Export downloaded.",
+  team_title: "Members and invitations", team_sub: "Who can access the admin, and with what role.", members: "Members ({x})", invitations: "Pending invitations ({x})", invite_member: "Invite a member", inv_email: "Email address", inv_role: "Role", inv_send: "Send invitation", inv_done: "Invitation sent (demo).", mfa: "2FA on", expires: "expires on {x}", you: "you",
+  adm_soon_t: "This page is coming soon", adm_soon: "It is part of the admin roadmap.",
+  ev_created: "created their account", ev_net: "connected {x}", ev_terms: "accepted the terms", ev_login: "signed in", ev_susp: "was suspended", ev_adult: "confirmed being 18 or older",
+  sec_1: "Several consecutive sign-in failures", sec_2: "Expired invitation token used", sec_3: "Rate limit exceeded (API)",
+  legal_demo: "Page not included in the demo.", demo_note: "Interactive demo: fictional data, nothing is really sent.",
+  home_ok: "Back to the landing page"
+}};
+APP.t = function (k, v) {
+  var s = (T[cur()][k] != null ? T[cur()][k] : (T.fr[k] != null ? T.fr[k] : k));
+  if (v && typeof s === "string") for (var i in v) s = s.split("{" + i + "}").join(v[i]);
+  return s;
+};
+APP.T = T;
+
+/* ---------- helpers ---------- */
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+APP.clamp = clamp;
+APP.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+APP.fmt = function (n) { if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M"; if (n >= 1e4) return (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, "") + "K"; if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K"; return String(Math.round(n)); };
+APP.pct = function (x, d) { return (x * 100).toFixed(d == null ? 1 : d) + "%"; };
+APP.fcfa = function (n) { if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M"; return Math.round(n / 1e3) + "K"; };
+APP.date = function (d, style) { return new Intl.DateTimeFormat(cur() === "fr" ? "fr-FR" : "en-GB", { dateStyle: style || "long" }).format(d); };
+APP.dateTime = function (d) { return new Intl.DateTimeFormat(cur() === "fr" ? "fr-FR" : "en-GB", { dateStyle: "medium", timeStyle: "short" }).format(d); };
+
+/* ---------- référentiels ---------- */
+APP.NETS = {
+  tiktok: { label: "TikTok" }, instagram: { label: "Instagram" }, youtube: { label: "YouTube" },
+  facebook: { label: "Facebook" }, snapchat: { label: "Snapchat" }, google: { label: "Google" }
+};
+APP.NICHES = ["beauty", "fashion", "lifestyle", "tech", "auto", "food", "business", "humor", "fitness"];
+var EMO = { beauty: "💄", fashion: "👗", lifestyle: "🌿", tech: "💻", auto: "🚗", food: "🍲", business: "💼", humor: "😂", fitness: "💪" };
+var NAV = { beauty: ["p1", "pm"], fashion: ["p2", "p1"], lifestyle: ["p3", "p2"], tech: ["p4"], auto: ["p5"], food: ["p6"], business: ["p7"], humor: ["p3", "p4"], fitness: ["p7", "p4"] };
+var FEM = { pm: 1, p1: 1, p2: 1, p6: 1 };
+var GRAD = [["#e8a58a", "#b9613f"], ["#d9a880", "#8a5a3b"], ["#7fa38a", "#2f5a44"], ["#7aa2c9", "#2d4a6b"], ["#c9515a", "#5a1d24"], ["#f0c060", "#b5651d"], ["#6d84a8", "#1f2c44"], ["#a78bfa", "#4c1d95"]];
+var VID = {
+  beauty: [["Routine peau claire en 5 minutes", "5-minute clear skin routine"], ["Mon avis honnête sur ce beurre de karité", "My honest take on this shea butter"], ["Tuto maquillage mariage", "Wedding makeup tutorial"], ["Je teste les produits du marché de Mokolo", "Testing products from Mokolo market"], ["Soins cheveux naturels : mes secrets", "Natural hair care: my secrets"], ["Get ready with me : soirée", "Get ready with me: night out"]],
+  fashion: [["Lookbook pagne x jean", "Pagne x denim lookbook"], ["3 tenues pour le bureau", "3 office outfits"], ["Je customise une robe en wax", "Customizing a wax dress"], ["Haul friperie de Douala", "Douala thrift haul"], ["Idées de style pour un mariage", "Wedding guest style ideas"], ["Mes accessoires préférés", "My favorite accessories"]],
+  lifestyle: [["Une journée dans ma vie à Douala", "A day in my life in Douala"], ["Visite de mon appartement", "Apartment tour"], ["Ma routine du matin", "My morning routine"], ["Week-end à Kribi", "Weekend in Kribi"], ["Mes habitudes productives", "My productive habits"], ["Questions-réponses avec ma communauté", "Q&A with my community"]],
+  tech: [["Test d'un smartphone à moins de 150 000 FCFA", "Testing a phone under 150,000 FCFA"], ["Mon setup de travail", "My work setup"], ["5 applis indispensables", "5 must-have apps"], ["Économiser ses data mobiles", "How to save mobile data"], ["Powerbank : lequel choisir ?", "Which power bank to choose?"], ["Unboxing casque Bluetooth", "Bluetooth headset unboxing"]],
+  auto: [["Visite du garage : révision complète", "Garage tour: full service"], ["Quelle voiture d'occasion acheter ?", "Which used car to buy?"], ["Essai de la nouvelle Toyota", "Test driving the new Toyota"], ["Entretien : les erreurs à éviter", "Maintenance mistakes to avoid"], ["Importer une voiture : les étapes", "How to import a car: the steps"], ["Moto-taxi : le comparatif", "Moto-taxi: the comparison"]],
+  food: [["Ndolé traditionnel, la vraie recette", "Traditional ndolé, the real recipe"], ["Poulet DG en 20 minutes", "DG chicken in 20 minutes"], ["Street food à Akwa", "Akwa street food"], ["Poisson braisé façon bord de mer", "Seaside grilled fish"], ["Beignets-haricots du matin", "Morning beignets-haricots"], ["Je teste un restaurant à Bonanjo", "Trying a Bonanjo restaurant"]],
+  business: [["Lancer son business avec 50 000 FCFA", "Starting a business with 50,000 FCFA"], ["Comment fixer ses prix", "How to set your prices"], ["Mobile Money pour les pros", "Mobile Money for pros"], ["Mon premier client", "My first client"], ["Erreurs d'entrepreneur débutant", "Rookie entrepreneur mistakes"], ["Organiser sa journée de travail", "Organizing your workday"]],
+  humor: [["Quand ta mère appelle à 6 h du matin", "When your mom calls at 6 a.m."], ["Les types de passagers en bus", "Types of bus passengers"], ["Moi contre le réseau Internet", "Me vs the Internet connection"], ["Sketch : le vendeur du marché", "Sketch: the market seller"], ["Quand le courant revient", "When the power comes back"], ["Les excuses pour arriver en retard", "Excuses for being late"]],
+  fitness: [["Séance abdos à la maison", "At-home abs workout"], ["Mon plan repas de la semaine", "My weekly meal plan"], ["Courir à Douala : mes conseils", "Running in Douala: my tips"], ["Transformation en 3 mois", "3-month transformation"], ["Étirements du matin", "Morning stretches"], ["Salle ou maison ?", "Gym or home?"]]
+};
+var CITIES = [["Douala", "CM"], ["Yaoundé", "CM"], ["Bafoussam", "CM"], ["Kribi", "CM"], ["Garoua", "CM"], ["Bamenda", "CM"], ["Abidjan", "CI"], ["Dakar", "SN"], ["Libreville", "GA"], ["Cotonou", "BJ"]];
+APP.CITIES = ["Douala", "Yaoundé", "Bafoussam", "Kribi", "Garoua", "Bamenda", "Abidjan", "Dakar", "Libreville", "Cotonou"];
+APP.COUNTRIES = { CM: ["Cameroun", "Cameroon"], CI: ["Côte d'Ivoire", "Ivory Coast"], SN: ["Sénégal", "Senegal"], GA: ["Gabon", "Gabon"], BJ: ["Bénin", "Benin"], NE: ["Niger", "Niger"] };
+var FF = ["Awa", "Lydie", "Maya", "Amina", "Sarah", "Nadège", "Carine", "Ornella", "Estelle", "Fanta", "Aïssatou", "Mireille", "Prisca", "Gaëlle", "Océane", "Rosine", "Vanessa", "Linda", "Clarisse", "Stéphanie", "Joëlle", "Laure"];
+var FM = ["Junior", "Kevin", "Brice", "Yannick", "Samuel", "Cédric", "Franck", "Arnaud", "Ibrahim", "Boris", "Landry", "Patrick", "Serge", "Hervé", "Stève", "Dimitri", "Wilfried", "Roland"];
+var LN = ["Mbarga", "Ndzana", "Fotso", "Kamga", "Tchoumi", "Nkoulou", "Essomba", "Mvondo", "Biyong", "Njoya", "Tagne", "Kouam", "Ateba", "Owona", "Ngassa", "Mballa", "Fouda", "Djomo", "Eyenga", "Bella", "Diop", "Koné", "Traoré", "Kouassi", "Nana", "Simo", "Talla", "Onana"];
+
+/* ---------- avatar, logos ---------- */
+APP.avatar = function (key, size, sq) { return '<span class="av2' + (sq ? " sq" : "") + '" style="width:' + size + "px;height:" + size + 'px"><span class="ph ' + key + '"></span></span>'; };
+var P = {
+  tiktok: '<path d="M16.6 3a4.6 4.6 0 0 0 3.6 3.9v3a7.6 7.6 0 0 1-3.6-1v6.2a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.7 2.4V3z" class="f"/>',
+  instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+  youtube: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8z" class="f"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#e62117" stroke="none"/>',
+  facebook: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.3.2-.6.6-.6z" class="f"/>',
+  snapchat: '<path d="M12 3c3 0 4.6 2.2 4.6 4.8v2c.4.3 1.3.5 1.9.5-.2.8-1 1.1-1.8 1.4.4 1.2 1.5 2.4 3 2.7-.2.6-1.2.9-2 1-.1.4-.2.8-.5.9-.7.1-1.5-.2-2.3.2-.8.5-1.4 1.7-2.9 1.7s-2.1-1.2-2.9-1.7c-.8-.4-1.6-.1-2.3-.2-.3-.1-.4-.5-.5-.9-.8-.1-1.8-.4-2-1 1.5-.3 2.6-1.5 3-2.7-.8-.3-1.6-.6-1.8-1.4.6 0 1.5-.2 1.9-.5v-2C7.4 5.2 9 3 12 3z" class="f"/>',
+  google: '<path d="M12 11v3.2h5.4c-.5 2.2-2.4 3.6-5.4 3.6a5.8 5.8 0 0 1 0-11.6c1.5 0 2.8.5 3.8 1.5l2.3-2.3A9 9 0 1 0 12 21c5.1 0 8.4-3.600 8.400-8.700 0-.5 0-.9-.1-1.300z" class="f"/>',
+  dev: '<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/>'
+};
+APP.logo = function (p, size) { size = size || 40; return '<span class="nlogo nl-' + p + '" style="width:' + size + "px;height:" + size + 'px"><svg class="ico" viewBox="0 0 24 24">' + (P[p] || P.dev) + "</svg></span>"; };
+var IC = {
+  dashboard: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+  idcard: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3M6 16c.5-1.500 1.700-2 3-2s2.500.5 3 2"/>',
+  sparkles: '<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 17v4M17 19h4"/>',
+  handshake: '<path d="M3 12l4-4 4 2 3-2 4 3 3-1"/><path d="M7 16l3 3 2-2 3 2 4-4"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.200 4.200l2.100 2.100M17.700 17.700l2.100 2.100M2 12h3M19 12h3M4.200 19.800l2.100-2.100M17.700 6.300l2.100-2.100"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/>',
+  users: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500"/><path d="M16 4.500a3.500 3.500 0 0 1 0 7M18 14.800c2 .7 3.200 2.400 3.500 5.200"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>',
+  logs: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  heart: '<path d="M20.800 5.600a5 5 0 0 0-7.100 0L12 7.300l-1.700-1.700a5 5 0 0 0-7.100 7.100L12 21.500l8.800-8.800a5 5 0 0 0 0-7.100z"/>',
+  check: '<path d="M5 12l5 5L20 7"/>',
+  badge: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  megaphone: '<path d="M3 11v3l12 5V6L3 11z"/><path d="M15 9a3 3 0 0 1 0 6"/>',
+  msg: '<path d="M21 12a8 8 0 0 1-11.500 7.200L4 20l1-4.500A8 8 0 1 1 21 12z"/>',
+  warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  dl: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  userplus: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500M19 8v6M16 11h6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  play: '<path d="M7 4l13 8-13 8z" class="f"/>',
+  chev: '<path d="M7 9l5-5 5 5M7 15l5 5 5-5"/>'
+};
+APP.ic = function (n, cls) { return '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24">' + IC[n] + "</svg>"; };
+
+/* ---------- barèmes et scoring (docs/recherche/04-score-engagement.md) ---------- */
+function bench(p, F) {
+  if (p === "tiktok") return 0.05;                       // ER vues
+  if (p === "instagram") return F < 1e4 ? 0.06 : F < 1e5 ? 0.035 : F < 1e6 ? 0.018 : 0.008;
+  if (p === "youtube") return F < 1e4 ? 0.05 : F < 1e5 ? 0.03 : F < 1e6 ? 0.02 : 0.012;
+  return F < 1e5 ? 0.02 : 0.01;                          // facebook, autres
+}
+APP.sizeOf = function (F) { return F < 1e4 ? "nano" : F < 1e5 ? "micro" : F < 5e5 ? "mid" : "macro"; };
+function tierOf(g) { return g < 300 ? 0 : g < 500 ? 1 : g < 700 ? 2 : g < 850 ? 3 : 4; }
+APP.tierOf = tierOf;
+APP.tierBadge = function (g) { var i = tierOf(g); return '<span class="tier t' + i + '">' + (i > 2 ? "♛ " : i === 1 ? "↗ " : i === 2 ? "▲ " : "✦ ") + APP.t("tiers")[i] + "</span>"; };
+
+function mkVideos(niche, p, med, r, count, nid) {
+  var pool = VID[niche].slice(), out = [], used = {};
+  for (var i = 0; i < count; i++) {
+    var k; do { k = Math.floor(r() * pool.length); } while (used[k] && Object.keys(used).length < pool.length);
+    used[k] = 1;
+    var mult = [4.2, 3.1, 2.4, 1.9, 1.5][i] * (0.85 + r() * 0.3);
+    var views = Math.round(med * mult);
+    var er = (p === "tiktok" ? 0.04 + r() * 0.08 : 0.03 + r() * 0.06);
+    var inter = Math.round(views * er);
+    var gi = Math.floor(r() * GRAD.length);
+    out.push({
+      title: pool[k], views: views, likes: Math.round(inter * 0.84), comments: Math.round(inter * 0.05), shares: Math.round(inter * 0.07), saves: Math.round(inter * 0.04),
+      er: er, days: 3 + Math.floor(r() * 50) + i * 4, dur: p === "youtube" ? (6 + Math.floor(r() * 9)) + ":" + ("0" + Math.floor(r() * 60)).slice(-2) : "0:" + ("0" + (12 + Math.floor(r() * 48))).slice(-2),
+      g: GRAD[gi], emoji: EMO[niche]
+    });
+  }
+  return out;
+}
+function mkNetwork(p, opts, r, niche) {
+  var F = opts.F;
+  if (opts.declared) return { p: p, level: "declared", F: F, handle: opts.handle, at: opts.at };
+  var ref = bench(p, F), n = {};
+  var vr = p === "tiktok" ? 0.35 + r() * 0.9 : p === "instagram" ? 0.18 + r() * 0.3 : p === "youtube" ? 0.1 + r() * 0.2 : 0.08 + r() * 0.15;
+  var views = opts.views || Math.round(F * vr);
+  var inter = opts.inter || Math.round(p === "tiktok" ? views * ref * (opts.pf || (0.5 + r() * 1.6)) : F * ref * (opts.pf || (0.5 + r() * 1.6)));
+  var er = p === "tiktok" ? inter / views : inter / F;
+  var cS = 0.025 + r() * 0.05, sS = 0.03 + r() * 0.08, eS = 0.02 + r() * 0.05, lS = 1 - cS - sS - eS;
+  var likes = Math.round(inter * lS), comments = Math.round(inter * cS), shares = Math.round(inter * sS), saves = Math.round(inter * eS);
+  var ratio = (likes + 3 * comments + 4 * shares + 3 * saves) / Math.max(1, likes + comments + shares + saves);
+  var rr = er / ref, ppw = 1 + r() * 6, cv = 0.15 + r() * 0.8;
+  n.p = p; n.level = opts.level || "verified"; n.F = F; n.handle = opts.handle; n.at = opts.at;
+  n.views = views; n.inter = inter; n.likes = likes; n.comments = comments; n.shares = shares; n.saves = saves;
+  n.er = er; n.basis = p === "tiktok" ? "views" : "followers"; n.ref = ref; n.r = rr;
+  n.perf = clamp(50 + 50 * Math.log(rr) / Math.LN2, 0, 100);
+  n.reach = clamp(20 * Math.log10(Math.max(views, 1)) - 20, 0, 100);
+  n.quality = clamp(50 + 50 * Math.log(ratio / 1.4) / Math.LN2, 0, 100);
+  n.regular = clamp(Math.min(ppw / 2, 1) * 70 + (1 - Math.min(cv, 1)) * 30, 0, 100);
+  n.index = 0.4 * n.perf + 0.25 * n.reach + 0.2 * n.quality + 0.15 * n.regular;
+  n.flag = rr > 3 ? "high" : rr < 0.25 ? "low" : null;
+  var g = [], v = F * (0.93 + r() * 0.04), tr = 0.002 + r() * 0.004;
+  for (var i = 0; i < 30; i++) { v *= 1 + tr + (r() - 0.45) * 0.006; g.push(v); }
+  var sc = F / g[29]; g = g.map(function (x) { return x * sc; });
+  n.growth = g; n.delta = g[29] / g[0] - 1;
+  n.videos = mkVideos(niche, p, views, r, 5);
+  return n;
+}
+APP.rescore = function (c) {
+  var vs = c.nets.filter(function (n) { return n.level !== "declared"; });
+  var sum = function (f) { var w = 0, s = 0; vs.forEach(function (n) { var k = Math.sqrt(n.F); w += k; s += k * f(n); }); return w ? s / w : 0; };
+  c.F = c.nets.reduce(function (a, n) { return a + n.F; }, 0);
+  c.perf = sum(function (n) { return n.perf; }); c.reach = sum(function (n) { return n.reach; }); c.quality = sum(function (n) { return n.quality; }); c.regular = sum(function (n) { return n.regular; });
+  c.index = sum(function (n) { return n.index; }); c.g = Math.round(c.index * 10);
+  c.er = sum(function (n) { return n.er; }); c.views = vs.length ? Math.max.apply(null, vs.map(function (n) { return n.views; })) : 0;
+  var best = null; vs.forEach(function (n) { n.videos.forEach(function (v) { if (!best || v.views > best.views) best = v; }); }); c.best = best;
+  c.flags = vs.filter(function (n) { return n.flag; }).map(function (n) { return { p: n.p, type: n.flag, r: n.r }; });
+  c.allVerified = c.nets.every(function (n) { return n.level === "verified"; });
+  var main = vs.slice().sort(function (a, b) { return b.F - a.F; })[0] || c.nets[0];
+  var base = main.F * 3.2 * (0.55 + 0.5 * c.index / 100) * (c.nets.length > 1 ? 1.15 : 1);
+  var lo = Math.max(10000, Math.round(base * 0.7 / 5000) * 5000), hi = Math.max(lo + 10000, Math.round(base * 1.3 / 5000) * 5000);
+  c.price = [lo, hi];
+  return c;
+};
+APP.priceStr = function (c) { return APP.fcfa(c.price[0]) + "–" + APP.fcfa(c.price[1]) + " FCFA"; };
+function mkAudience(city, r) {
+  var base = ["Douala", "Yaoundé", "Abidjan", "Bafoussam", "Dakar", "Libreville"].filter(function (x) { return x !== city; });
+  var a = 38 + Math.round(r() * 17), b = 12 + Math.round(r() * 12), c = 5 + Math.round(r() * 8);
+  var i1 = Math.floor(r() * base.length), i2 = (i1 + 1 + Math.floor(r() * (base.length - 1))) % base.length;
+  return [{ city: city, pct: a }, { city: base[i1], pct: b }, { city: base[i2], pct: c }];
+}
+
+/* ---------- construction d'un créateur ---------- */
+var used = {};
+function mkCreator(spec, id) {
+  var r = rng(spec.seed || (id * 7919 + 13));
+  var c = { id: spec.id || ("c" + id), name: spec.name, handle: spec.handle, niche: spec.niche, av: spec.av, city: spec.city, cc: spec.cc || "CM", status: spec.status || "active", nets: [] };
+  c.joined = spec.joined || new Date(Date.now() - Math.floor(r() * 110 + 1) * 864e5 - Math.floor(r() * 864e5));
+  c.lastLogin = new Date(Date.now() - Math.floor(r() * 10) * 864e5 - Math.floor(r() * 864e5));
+  c.email = spec.email === undefined ? (c.handle.replace(/[^a-z0-9]/gi, "").toLowerCase() + ["@gmail.com", "@yahoo.fr", "@outlook.com"][Math.floor(r() * 3)]) : spec.email;
+  c.done = spec.done !== false; c.audience = mkAudience(c.city, r);
+  spec.nets.forEach(function (ns, i) {
+    var opts = { F: ns.F, handle: ns.handle || ("@" + c.handle), inter: ns.inter, views: ns.views, pf: ns.pf, level: ns.level, declared: ns.declared, at: new Date(c.joined.getTime() + i * 36e5 * (1 + Math.floor(r() * 20))) };
+    c.nets.push(mkNetwork(ns.p, opts, r, c.niche));
+  });
+  return APP.rescore(c);
+}
+APP.mkCreator = mkCreator;
+
+var NAMED = [
+  { name: "Awa Mbarga", handle: "awa.cuisine237", niche: "food", av: "p6", city: "Douala", nets: [{ p: "tiktok", F: 25000, inter: 1200, views: 12000 }] },
+  { name: "Junior Ndzana", handle: "junior_le_comique", niche: "humor", av: "p3", city: "Yaoundé", nets: [{ p: "tiktok", F: 800000, inter: 6000, views: 150000 }, { p: "instagram", F: 210000 }] },
+  { name: "Lydie Fotso", handle: "lydie.style", niche: "fashion", av: "p2", city: "Douala", nets: [{ p: "instagram", F: 10000, inter: 5000, views: 9000 }] },
+  { name: "Maya N.", handle: "maya.glow", niche: "beauty", av: "pm", city: "Douala", nets: [{ p: "tiktok", F: 32800, pf: 1.7 }, { p: "instagram", F: 18900 }] },
+  { name: "Amina K.", handle: "amina.saveurs", niche: "food", av: "p6", city: "Abidjan", cc: "CI", nets: [{ p: "instagram", F: 51200, pf: 2.2 }, { p: "tiktok", F: 40100 }] },
+  { name: "Kevin T.", handle: "kevin.techcm", niche: "tech", av: "p4", city: "Douala", nets: [{ p: "youtube", F: 28400, pf: 2.9 }, { p: "tiktok", F: 15300 }] },
+  { name: "Sarah M.", handle: "sarah.wax", niche: "fashion", av: "p1", city: "Yaoundé", nets: [{ p: "instagram", F: 44100, pf: 1.6 }, { p: "facebook", F: 22000 }] }
+];
+var PERSONAS = [
+  { id: "dev-awa", plat: "tiktok", key: "p_awa", name: "Awa Mbarga", handle: "awa.cuisine237", niche: "food", av: "p6", city: "Douala", F: 25000, inter: 1200, views: 12000 },
+  { id: "dev-junior", plat: "tiktok", key: "p_junior", name: "Junior Ndzana", handle: "junior_le_comique", niche: "humor", av: "p3", city: "Yaoundé", F: 800000, inter: 6000, views: 150000 },
+  { id: "dev-lydie", plat: "instagram", key: "p_lydie", name: "Lydie Fotso", handle: "lydie.style", niche: "fashion", av: "p2", city: "Douala", F: 10000, inter: 5000, views: 9000 }
+];
+APP.PERSONAS = PERSONAS;
+
+APP.buildPool = function () {
+  var r = rng(2026), list = [], id = 1;
+  NAMED.forEach(function (s) { used[s.name] = 1; s.seed = 100 + id; list.push(mkCreator(s, id++)); });
+  while (list.length < 44) {
+    var niche = APP.NICHES[Math.floor(r() * APP.NICHES.length)];
+    var avs = NAV[niche], av = avs[Math.floor(r() * avs.length)];
+    var fem = FEM[av]; var first, last, name, tries = 0;
+    do { first = (fem ? FF : FM)[Math.floor(r() * (fem ? FF : FM).length)]; last = LN[Math.floor(r() * LN.length)]; name = first + " " + last; } while (used[name] && ++tries < 50);
+    used[name] = 1;
+    var ct = CITIES[Math.floor(Math.pow(r(), 1.5) * CITIES.length)];
+    var handle = (first + "." + last).toLowerCase().replace(/[éèê]/g, "e").replace(/[ï]/g, "i").replace(/[ô]/g, "o").replace(/[^a-z.]/g, "") + (r() > 0.5 ? Math.floor(r() * 99) : "");
+    if (av === "p5") handle = "autos." + handle;
+    var F = Math.round(Math.pow(10, 3.5 + Math.pow(r(), 1.5) * 2.55) / 100) * 100;
+    var pr = r(), p1 = pr < 0.5 ? "tiktok" : pr < 0.8 ? "instagram" : pr < 0.92 ? "youtube" : "facebook";
+    var nets = [{ p: p1, F: F, level: r() > 0.12 ? "verified" : undefined }];
+    var pool2 = ["tiktok", "instagram", "youtube", "facebook"].filter(function (x) { return x !== p1; });
+    var extra = Math.floor(r() * 3);
+    for (var i = 0; i < extra; i++) { var q = pool2.splice(Math.floor(r() * pool2.length), 1)[0]; nets.push({ p: q, F: Math.round(F * (0.2 + r() * 0.9) / 100) * 100, declared: r() < 0.25 }); }
+    if (nets[0].level === undefined) delete nets[0].level;
+    var spec = { name: name, handle: handle, niche: niche, av: av, city: ct[0], cc: ct[1], nets: nets, seed: 500 + id, email: r() < 0.12 ? null : undefined, done: r() > 0.1 };
+    if (list.length === 17 || list.length === 31) spec.status = "suspended";
+    list.push(mkCreator(spec, id++));
+  }
+  list.forEach(function (c) { c.pool = true; });
+  return list;
+};
+APP.fromPersona = function (pers, provider) {
+  var s = { name: pers.name, handle: pers.handle, niche: pers.niche, av: pers.av, city: pers.city, seed: 9000 + pers.F % 997, joined: new Date(), done: false,
+    nets: [{ p: provider === "dev" ? pers.plat : provider === "google" ? "youtube" : provider, F: pers.F, inter: pers.inter, views: pers.views, handle: "@" + pers.handle }] };
+  var c = mkCreator(s, 999); c.id = "me"; c.mine = true; c.email = null; c.persona = pers; return c;
+};
+APP.addNetwork = function (c, p, level, handle) {
+  var r = rng(777 + c.nets.length * 31 + p.length), F = Math.max(1500, Math.round(c.F * (0.25 + r() * 0.7) / 100) * 100);
+  var n = mkNetwork(p, { F: F, handle: handle || ("@" + c.handle), declared: level === "declared", at: new Date() }, r, c.niche);
+  c.nets.push(n); APP.rescore(c); return n;
+};
+APP.videoTitle = function (v) { return v.title[cur() === "fr" ? 0 : 1]; };
+APP.spark = function (pts, w, h) {
+  w = w || 300; h = h || 46; var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), rg = (mx - mn) || 1;
+  var d = pts.map(function (v, i) { return (i / (pts.length - 1) * w).toFixed(1) + "," + (h - 4 - (v - mn) / rg * (h - 8)).toFixed(1); });
+  return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs><polygon points="0,' + h + " " + d.join(" ") + " " + w + "," + h + '" fill="url(#sg)"/><polyline points="' + d.join(" ") + '" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+};
+APP.rng = rng;
+})();
+
+/* ===== Linkaro demo : coque, parcours créateur, recherche entreprise ===== */
+(function () {
+"use strict";
+var A = window.APP, t = A.t, esc = A.esc, ic = A.ic, fmt = A.fmt;
+var S = A.S = { role: "visitor", me: null, pool: null, fav: {}, staff: "superadmin", side: false, linkMode: {}, busy: {},
+  F: { q: "", niche: "", net: "", city: "", bpos: 100, goal: "eng", sizes: {}, minER: 0, minScore: 0, verif: false, favs: false, sort: "match", limit: 12 } };
+var $app = function () { return document.getElementById("app"); };
+var go = A.go = function (h) { if (location.hash === h) A.route(); else location.hash = h; };
+A.pool = function () { if (!S.pool) S.pool = A.buildPool(); return S.pool; };
+A.ensureMe = function () { if (!S.me) { S.me = A.fromPersona(A.PERSONAS[0], "tiktok"); S.me.done = true; } return S.me; };
+
+/* ---------- toast & modal ---------- */
+A.toast = function (msg) { var e = document.createElement("div"); e.className = "toast"; e.textContent = msg; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 3200); };
+A.modal = function (html, cls) { A.closeModal(); var m = document.createElement("div"); m.className = "modal"; m.id = "modal"; m.innerHTML = '<div class="mbox ' + (cls || "") + '" role="dialog" aria-modal="true">' + '<button class="btn ic mclose" data-act="closeModal" aria-label="' + t("close") + '">' + ic("x") + "</button>" + html + "</div>"; document.body.appendChild(m); m.addEventListener("mousedown", function (e) { if (e.target === m) A.closeModal(); }); document.body.style.overflow = "hidden"; return m; };
+A.closeModal = function () { var m = document.getElementById("modal"); if (m) m.remove(); document.body.style.overflow = ""; A.modalState = null; };
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") A.closeModal(); });
+
+/* ---------- coque ---------- */
+function roleSelect() {
+  var o = [["visitor", "role_visitor"], ["creator", "role_creator"], ["brand", "role_brand"], ["admin", "role_admin"]];
+  return '<select class="rolesel" data-rolesel aria-label="Role" title="' + t("demo") + '">' + o.map(function (x) { return '<option value="' + x[0] + '"' + (S.role === x[0] ? " selected" : "") + ">" + t("demo") + " · " + t(x[1]) + "</option>"; }).join("") + "</select>";
+}
+A.fillRoleSelects = function () { document.querySelectorAll("[data-rolesel]").forEach(function (s) { var o = [["visitor", "role_visitor"], ["creator", "role_creator"], ["brand", "role_brand"], ["admin", "role_admin"]]; s.innerHTML = o.map(function (x) { return '<option value="' + x[0] + '"' + (S.role === x[0] ? " selected" : "") + ">" + t("demo") + " · " + t(x[1]) + "</option>"; }).join(""); s.value = S.role; }); };
+function ctrls() { return roleSelect() + '<button class="btn ic js-l a-l" aria-label="Language">' + (window.L === "en" ? "FR" : "EN") + '</button><button class="btn ic js-t a-t" aria-label="Theme"></button>'; }
+var logoHtml = '<a href="#/" class="lg" aria-label="Linkaro"><svg><use href="#g"/></svg><span>LINK<b>ARO</b></span></a>';
+A.logoHtml = logoHtml;
+
+function shell(o) {
+  var nav = o.nav.map(function (g) {
+    return (g.label ? '<div class="grp">' + g.label + "</div>" : "") + g.items.map(function (i) {
+      if (i.soon) return '<button class="nv off" disabled>' + ic(i.icon) + "<span>" + i.title + '</span><span class="tag">' + t("soon") + "</span></button>";
+      return '<button class="nv' + (i.on ? " on" : "") + '" data-act="nav" data-h="' + i.h + '">' + ic(i.icon) + "<span>" + i.title + "</span>" + (i.count ? '<span class="cnt">' + i.count + "</span>" : "") + "</button>";
+    }).join("");
+  }).join("");
+  return '<div class="shell"><aside class="side' + (S.side ? " open" : "") + '" id="side">' + logoHtml + nav + '<div class="foot">' + (o.foot || "") + "</div></aside>" +
+    '<div class="scrim' + (S.side ? " open" : "") + '" data-act="side"></div>' +
+    '<div class="mcol"><header class="topbar"><button class="btn ic burger" data-act="side" aria-label="Menu">' + ic("menu") + '</button><div class="sp">' + (o.top || "") + "</div>" + ctrls() + '</header><main class="content">' + o.body + '<p class="demo-note">' + t("demo_note") + "</p></main></div></div>";
+}
+A.shell = shell;
+function setApp(html) { $app().innerHTML = html; if (window.icon) window.icon(); A.animate($app()); window.scrollTo(0, 0); }
+A.setApp = setApp;
+A.animate = function (root) {
+  requestAnimationFrame(function () {
+    root.querySelectorAll(".bar2 i[data-w]").forEach(function (e) { e.style.width = e.dataset.w + "%"; });
+    root.querySelectorAll("[data-count]").forEach(function (e) { var n = +e.dataset.count, s = performance.now(); (function f(x) { var p = Math.min((x - s) / 900, 1); e.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(s); });
+  });
+};
+var barRow = function (label, v) { return '<div class="mrow"><span>' + label + '</span><div class="bar2"><i data-w="' + Math.round(v) + '"></i></div><span>' + Math.round(v) + "</span></div>"; };
+A.barRow = barRow;
+
+/* ---------- parcours créateur : connexion ---------- */
+function authShell(inner, step) {
+  return '<div class="authwrap"><div class="authtop">' + logoHtml + '<div class="row">' + ctrls() + "</div></div>" + '<div class="authcard">' + (step ? '<div class="steps">' + [1, 2, 3, 4].map(function (i) { return '<i class="' + (i <= step ? "on" : "") + '"></i>'; }).join("") + "</div>" : "") + inner + "</div>" +
+    (step ? "" : '<p class="demo-note"><a href="#/tableau-de-bord" class="mu" style="text-decoration:underline">' + (window.L === "en" ? "Skip sign-up → see a dashboard" : "Passer l'inscription → voir un tableau de bord") + "</a></p>") + "</div>";
+}
+A.viewLogin = function () {
+  S.role = "creator"; S.me = null;
+  var provs = [["tiktok", "TikTok"], ["instagram", "Instagram"], ["facebook", "Facebook"], ["google", "Google"]];
+  var btn = function (id, label, dev) { return '<button class="provbtn" data-act="signin" data-p="' + id + '">' + A.logo(id, 28) + '<span class="t">' + t("continue_with", { x: label }) + "</span></button>"; };
+  setApp(authShell("<h2>" + t("welcome") + "</h2><p class=\"mu\">" + t("signin_sub") + '</p><div style="display:flex;flex-direction:column;gap:10px">' + provs.map(function (p) { return btn(p[0], p[1]); }).join("") +
+    '<div class="divl">' + t("dev") + "</div>" + btn("dev", t("test_account")) + '</div><p class="xs mu" style="margin-top:18px">' + t("signin_legal") + "</p>"));
+};
+A.openConsent = function (provider) {
+  var label = provider === "dev" ? t("test_account") : A.NETS[provider].label;
+  var opts = A.PERSONAS.map(function (p, i) { return '<label class="opt' + (i === 0 ? " on" : "") + '"><input type="radio" name="persona" value="' + i + '"' + (i === 0 ? " checked" : "") + ">" + A.avatar(p.av, 44) + '<span class="sp"><b>' + esc(p.name) + '</b><br><span class="xs mu">' + fmt(p.F) + " " + t("fol") + " · " + t(p.key) + "</span></span></label>"; }).join("");
+  A.modal('<div class="row" style="margin-bottom:12px">' + A.logo(provider, 40) + '<h3 style="font-size:1.2rem">' + t("consent_title") + "</h3></div><p class=\"mu sm\" style=\"margin-bottom:16px\">" + t("consent_sub", { x: label }) + '</p><p class="xs b" style="margin-bottom:8px">' + t("consent_pick") + "</p>" + opts +
+    '<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-act="closeModal">' + t("consent_cancel") + '</button><button class="btn p" data-act="consent" data-p="' + provider + '">' + t("consent_ok") + "</button></div>");
+};
+A.doConsent = function (provider, btn) {
+  var sel = document.querySelector('#modal input[name=persona]:checked'); var pers = A.PERSONAS[sel ? +sel.value : 0];
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> ' + t("redirecting");
+  setTimeout(function () { A.closeModal(); S.me = A.fromPersona(pers, provider); go("#/bienvenue"); }, 900);
+};
+A.viewWelcome = function () {
+  S.role = "creator"; var me = S.me; if (!me) return go("#/connexion");
+  setApp(authShell('<div style="text-align:center">' + A.avatar(me.av, 68) + '<h2 style="margin-top:10px">' + t("hello_name", { x: esc(me.name) }) + '</h2><p class="mu" style="margin:6px 0 20px;font-size:.92rem">' + t("onb_sub") + "</p></div>" +
+    '<label class="row" style="align-items:flex-start;margin-bottom:12px;cursor:pointer"><input type="checkbox" checked><span class="sm b">' + t("adult") + '</span></label><label class="row" style="align-items:flex-start;margin-bottom:18px;cursor:pointer"><input type="checkbox" checked><span class="sm">' + t("terms") + "</span></label>" +
+    '<button class="btn p lg2" data-act="go" data-h="#/profil">' + t("access_space") + '</button><div style="text-align:center;margin-top:10px"><button class="btn" style="border:0;color:var(--mu)" data-act="go" data-h="#/mineur">' + t("under18") + "</button></div>", 2));
+};
+A.viewMinor = function () {
+  S.role = "creator"; S.me = null;
+  setApp(authShell('<div style="text-align:center"><div class="nlogo" style="width:56px;height:56px;background:var(--bd);color:var(--tx);margin-bottom:12px">' + ic("info") + "</div><h2>" + t("minor_title") + '</h2><p class="mu" style="margin:10px 0 20px">' + t("minor_text") + '</p><button class="btn p lg2" data-act="go" data-h="#/connexion">' + t("back_signin") + "</button></div>"));
+};
+A.viewProfile = function () {
+  S.role = "creator"; var me = S.me; if (!me) return go("#/connexion");
+  var cs = Object.keys(A.COUNTRIES).map(function (k) { return '<option value="' + k + '"' + (k === me.cc ? " selected" : "") + ">" + A.COUNTRIES[k][window.L === "en" ? 1 : 0] + "</option>"; }).join("");
+  setApp(authShell("<h2>" + t("prof_title") + '</h2><p class="mu">' + t("prof_sub") + '</p><div style="display:flex;flex-direction:column;gap:14px"><label class="lb">' + t("f_handle") + '<input class="in" id="f-handle" value="' + esc(me.handle) + '"></label><p class="xs mu" style="margin-top:-8px">' + t("url_hint") + "<b>" + esc(me.handle) + '</b></p>' +
+    '<div class="g2 grid" style="gap:12px"><label class="lb">' + t("f_country") + '<select class="in">' + cs + '</select></label><label class="lb">' + t("f_city") + '<input class="in" value="' + esc(me.city) + '"></label></div><label class="lb">' + t("f_birth") + '<input class="in" type="date" value="1999-05-14"></label></div><button class="btn p lg2" style="margin-top:20px" data-act="saveProfile">' + t("next") + "</button>", 3));
+};
+A.viewNetworks = function () {
+  S.role = "creator"; var me = S.me; if (!me) return go("#/connexion");
+  var list = ["tiktok", "instagram", "youtube", "facebook", "snapchat"];
+  var rows = list.map(function (p) {
+    var has = me.nets.filter(function (n) { return n.p === p; })[0], lab = A.NETS[p].label, busy = S.busy[p], lm = S.linkMode[p];
+    var right;
+    if (has) right = '<span class="badge ' + (has.level === "verified" ? "ok" : "wa") + '">' + (has.level === "verified" ? ic("badge") + t("verified") : t("declared")) + "</span>";
+    else if (lm) right = '<div class="row sp" style="min-width:200px"><input class="in" id="lk-' + p + '" placeholder="' + t("link_ph") + '"><button class="btn p sm2" data-act="addLink" data-p="' + p + '">' + t("add") + "</button></div>";
+    else right = '<div class="row wrap">' + (p === "snapchat" ? "" : '<button class="btn p sm2" data-act="connectNet" data-p="' + p + '"' + (busy ? " disabled" : "") + ">" + (busy ? '<span class="spin"></span>' : t("connect")) + "</button>") + '<button class="btn sm2" data-act="linkMode" data-p="' + p + '">' + t("add_link") + "</button></div>";
+    return '<div class="netrow">' + A.logo(p, 38) + '<div class="sp" style="min-width:120px"><b>' + lab + '</b>' + (has ? '<div class="xs mu">' + esc(has.handle) + " · " + fmt(has.F) + " " + t("fol") + "</div>" : "") + "</div>" + right + (p === "instagram" && !has ? '<p class="xs mu" style="flex-basis:100%;margin-left:50px">' + t("ig_tip") + "</p>" : "") + "</div>";
+  }).join("");
+  setApp(authShell("<h2>" + t("net_title") + '</h2><p class="mu">' + t("net_sub") + "</p>" + rows + '<p class="xs mu" style="margin:14px 0">' + t("skip_hint") + '</p><button class="btn p lg2" data-act="finishOnboarding">' + t("finish") + "</button>", 4));
+};
+
+/* ---------- espace créateur ---------- */
+function creatorNav(active) {
+  return [{ label: t("nav_activity"), items: [{ title: t("nav_dash"), icon: "dashboard", h: "#/tableau-de-bord", on: active === "dash" }, { title: t("nav_networks"), icon: "share", soon: 1 }, { title: t("nav_kit"), icon: "idcard", soon: 1 }] },
+  { label: t("nav_brands"), items: [{ title: t("nav_opps"), icon: "sparkles", soon: 1 }, { title: t("nav_collabs"), icon: "handshake", soon: 1 }, { title: t("nav_docs"), icon: "file", soon: 1 }] }];
+}
+function creatorFoot(me) {
+  return '<button class="nv off" disabled>' + ic("settings") + "<span>" + t("nav_settings") + '</span><span class="tag">' + t("soon") + '</span></button><button class="userbtn" data-act="signout">' + A.avatar(me.av, 32) + '<span class="sp ell b sm">' + esc(me.name) + "</span>" + ic("logout") + "</button>";
+}
+function videoList(n, max) {
+  return n.videos.slice(0, max || 5).map(function (v, i) {
+    return '<div class="vid"><div class="thumb" style="--a:' + v.g[0] + ";--b:" + v.g[1] + '">' + v.emoji + "<u>" + v.dur + '</u></div><div style="min-width:0"><div class="tt"><span class="rank">' + (i + 1) + "</span>" + esc(A.videoTitle(v)) + '</div><div class="vk">' + (window.L === "en" ? v.days + " days ago" : "il y a " + v.days + " j") + " · ER " + A.pct(v.er) + '</div></div><div class="nums"><b>' + fmt(v.views) + "</b> " + t("views") + "<br>" + fmt(v.likes) + " ♥ · " + fmt(v.comments) + " 💬 · " + fmt(v.shares) + " ↗</div></div>";
+  }).join("");
+}
+function netCard(c, n, idx, preview) {
+  var lab = A.NETS[n.p].label, ok = n.level === "verified";
+  var head = '<div class="top">' + A.logo(n.p, 42) + '<div class="sp"><b>' + lab + '</b><div class="xs mu ell">' + esc(n.handle) + " · " + (ok ? t("connected_on", { x: A.date(n.at, "medium") }) : t("declared_on", { x: A.date(n.at, "medium") })) + '</div></div><span class="badge ' + (ok ? "ok" : "wa") + '">' + (ok ? ic("badge") + t("verified") : t("declared")) + "</span></div>";
+  if (!ok) return '<div class="card netcard">' + head + '<div class="stat2"><div><small>' + t("followers") + "</small><b>" + fmt(n.F) + '</b></div><div><small>' + t("engagement") + "</small><b>—</b></div></div>" + '<p class="sm mu" style="margin:14px 0">' + t("declared_msg") + "</p>" + (preview ? "" : '<button class="btn p sm2" data-act="upgradeNet" data-i="' + idx + '">' + t("connect") + "</button>") + "</div>";
+  return '<div class="card netcard">' + head + '<div class="stat2"><div><small>' + t("followers") + "</small><b>" + fmt(n.F) + "</b><em>" + (n.delta >= 0 ? "+" : "") + (n.delta * 100).toFixed(1) + '%</em></div><div><small>' + t("engagement") + " · " + (n.basis === "views" ? t("er_views") : t("er_fol")) + "</small><b>" + A.pct(n.er) + '</b></div><div><small>' + t("views_med") + "</small><b>" + fmt(n.views) + '</b></div><div><small>' + t("inter_med") + "</small><b>" + fmt(n.inter) + "</b></div></div>" +
+    '<div class="xs mu" style="margin:12px 0 2px">' + t("last30") + "</div>" + A.spark(n.growth) +
+    '<div class="row" style="margin:6px 0 14px"><span class="xs mu">' + t("net_index") + '</span><div class="bar2 sp"><i data-w="' + Math.round(n.index) + '"></i></div><b class="sm">' + Math.round(n.index) + "</b></div>" +
+    '<h4 class="sm b" style="margin-bottom:4px">' + t("top5") + "</h4>" + videoList(n, 5) + "</div>";
+}
+A.netCard = netCard; A.videoList = videoList;
+A.viewDashboard = function () {
+  S.role = "creator"; var me = A.ensureMe(), L = window.L;
+  var alerts = me.flags.map(function (f) { var hi = f.type === "high"; return '<div class="alert ' + (hi ? "wa" : "er") + '">' + ic("warn") + "<div><b>" + t(hi ? "alert_high_t" : "alert_low_t") + "</b><br>" + t(hi ? "alert_high" : "alert_low", { r: f.r.toFixed(1), n: A.NETS[f.p].label }) + "</div></div>"; }).join("");
+  var linkable = ["tiktok", "instagram", "youtube", "facebook"].filter(function (p) { return !me.nets.some(function (n) { return n.p === p; }); });
+  var best = me.best;
+  var kpi = function (l, v, e) { return '<div class="card kpi"><small>' + l + "</small><b>" + v + "</b>" + (e ? "<em>" + e + "</em>" : "") + "</div>"; };
+  var body = '<div class="pgh"><h1>' + t("hello", { x: esc(me.name.split(" ")[0]) }) + "</h1><p>" + t("your_space") + "</p></div>" +
+    '<div class="grid" style="gap:16px">' +
+    (me.nets.length < 2 ? '<div class="alert">' + ic("info") + "<div>" + t("add2") + "</div></div>" : "") + alerts +
+    '<div class="card"><div class="profhead">' + A.avatar(me.av, 84) + '<div style="min-width:0"><h2 style="font-size:1.4rem;font-weight:800">' + esc(me.name) + '</h2><div class="mu sm">@' + esc(me.handle) + " · " + esc(me.city) + ", " + A.COUNTRIES[me.cc][L === "en" ? 1 : 0] + '</div><div class="row wrap" style="margin-top:10px">' + A.tierBadge(me.g) + '<span class="badge vi">' + t("niche_" + me.niche) + '</span><span class="badge ' + (me.allVerified ? "ok" : "wa") + '">' + (me.allVerified ? ic("badge") + t("all_verified") : t("some_declared")) + '</span></div><button class="btn sm2" style="margin-top:12px" data-act="seeAsBrand">' + ic("eye") + t("see_as_brand") + '</button></div>' +
+    '<div class="scorebox"><div class="xs mu b" style="text-transform:uppercase;letter-spacing:.06em">' + t("creator_score") + '</div><div class="score-big"><span data-count="' + me.g + '">' + me.g + '</span><span class="mu" style="font-size:1rem;font-weight:600">' + t("of1000") + "</span></div>" + barRow(t("perf"), me.perf) + barRow(t("reach"), me.reach) + barRow(t("quality"), me.quality) + barRow(t("regular"), me.regular) + "</div></div>" +
+    '<p class="xs mu" style="margin-top:6px">' + t("score_note") + "</p></div>" +
+    '<div class="grid g4">' + kpi(t("tot_fol"), fmt(me.F)) + kpi(t("avg_er"), A.pct(me.er)) + kpi(t("med_views"), fmt(me.views)) + kpi(t("best_vid"), best ? fmt(best.views) + " " + t("views") : "—") + "</div>" +
+    '<div><h2 style="font-size:1.2rem;font-weight:800">' + t("my_networks") + '</h2><p class="mu sm" style="margin-bottom:14px">' + t("my_networks_sub") + '</p><div class="grid gauto">' + me.nets.map(function (n, i) { return netCard(me, n, i); }).join("") + "</div></div>" +
+    '<div class="grid g2"><div class="card cities"><h3 style="margin-bottom:8px">' + t("audience") + "</h3>" + me.audience.map(function (a) { return "<p><span>" + esc(a.city) + '</span><span class="bar2"><i data-w="' + a.pct * 1.6 + '"></i></span><b>' + a.pct + "%</b></p>"; }).join("") + '</div><div class="card"><h3 style="margin-bottom:12px">' + t("add_network") + '</h3><div class="row wrap">' +
+    (linkable.length ? linkable.map(function (p) { return '<button class="btn" data-act="linkNet" data-p="' + p + '">' + A.logo(p, 22) + (S.busy[p] ? '<span class="spin"></span>' : A.NETS[p].label) + "</button>"; }).join("") : '<p class="mu sm">' + t("no_other") + "</p>") + "</div></div></div></div>";
+  setApp(shell({ nav: creatorNav("dash"), foot: creatorFoot(me), body: body }));
+};
+
+/* ---------- profil côté marques (modale) ---------- */
+A.openProfile = function (c, preview) {
+  A.modalState = { c: c, i: 0, preview: preview }; A.renderProfile();
+};
+A.renderProfile = function () {
+  var st = A.modalState; if (!st) return; var c = st.c, n = c.nets[st.i] || c.nets[0], L = window.L;
+  var tabs = c.nets.map(function (x, i) { return '<button class="chip' + (i === st.i ? " on" : "") + '" data-act="profTab" data-i="' + i + '">' + A.NETS[x.p].label + (x.level === "declared" ? " ·" + t("declared") : "") + "</button>"; }).join("");
+  var fav = S.fav[c.id];
+  var html = '<div class="row wrap" style="gap:16px;align-items:center">' + A.avatar(c.av, 76) + '<div class="sp" style="min-width:200px"><h2 style="font-size:1.35rem;font-weight:800">' + esc(c.name) + '</h2><div class="mu sm">@' + esc(c.handle) + " · " + esc(c.city) + ", " + A.COUNTRIES[c.cc][L === "en" ? 1 : 0] + '</div><div class="row wrap" style="margin-top:8px">' + A.tierBadge(c.g) + '<span class="badge vi">' + t("niche_" + c.niche) + "</span>" + (c.flags.length ? '<span class="badge er">' + ic("warn") + t("flag_check") + "</span>" : "") + '</div></div><div style="text-align:right"><div class="score-big">' + c.g + '<span class="mu" style="font-size:.9rem">' + t("of1000") + '</span></div><div class="xs mu">' + t("creator_score") + "</div></div></div>" +
+    '<div class="grid g2" style="margin:18px 0"><div class="card"><h3 class="sm" style="margin-bottom:6px">' + t("breakdown") + "</h3>" + barRow(t("perf"), c.perf) + barRow(t("reach"), c.reach) + barRow(t("quality"), c.quality) + barRow(t("regular"), c.regular) + '</div><div class="grid"><div class="card cities"><h3 class="sm">' + t("audience") + "</h3>" + c.audience.map(function (a) { return "<p><span>" + esc(a.city) + '</span><span class="bar2"><i data-w="' + a.pct * 1.6 + '"></i></span><b>' + a.pct + "%</b></p>"; }).join("") + '</div><div class="card"><div class="xs mu b">' + t("price_est") + '</div><div style="font-size:1.35rem;font-weight:800">' + A.priceStr(c) + ' <span class="sm mu">' + t("per_video") + '</span></div><div class="xs mu">' + t("price_note") + "</div></div></div></div>" +
+    '<div class="row wrap" style="margin-bottom:12px">' + tabs + "</div>" + A.netCard(c, n, st.i, true).replace('class="card netcard"', 'class="card netcard" style="margin-bottom:6px"') +
+    (st.preview ? "" : '<div class="row wrap" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-act="fav" data-id="' + c.id + '">' + ic("heart", fav ? "f" : "") + (fav ? t("fav_rm") : t("fav_add")) + '</button><button class="btn" data-act="invite" data-id="' + c.id + '">' + t("invite") + '</button><button class="btn p" data-act="contact" data-id="' + c.id + '">' + t("contact") + "</button></div>");
+  var m = document.getElementById("modal");
+  if (!m) A.modal(html, "wide"); else { m.querySelector(".mbox").innerHTML = '<button class="btn ic mclose" data-act="closeModal" aria-label="' + t("close") + '">' + ic("x") + "</button>" + html; }
+  A.animate(document.getElementById("modal"));
+};
+
+/* ---------- espace entreprise ---------- */
+function brandNav() { return [{ items: [{ title: t("nav_discover"), icon: "search", h: "#/entreprise", on: true }, { title: t("nav_campaigns"), icon: "megaphone", soon: 1 }, { title: t("nav_creators"), icon: "users", soon: 1 }, { title: t("nav_messages"), icon: "msg", soon: 1 }, { title: t("nav_analytics"), icon: "chart", soon: 1 }] }]; }
+var BUDGET = function (pos) { return pos >= 100 ? Infinity : Math.round(20000 * Math.pow(150, pos / 100) / 5000) * 5000; };
+var GW = { aware: [0.15, 0.5, 0.15, 0.2], eng: [0.45, 0.1, 0.35, 0.1], conv: [0.35, 0.2, 0.35, 0.1] };
+function matchOf(c, F) { var w = GW[F.goal]; var m = w[0] * c.perf + w[1] * c.reach + w[2] * c.quality + w[3] * c.regular; if (c.flags.length) m -= 8; var b = BUDGET(F.bpos); if (b !== Infinity && c.price[1] > b) m *= 0.93; return Math.round(clamp(m, 1, 99)); }
+var clamp = A.clamp;
+function candidates() { var l = A.pool().filter(function (c) { return c.status === "active" && c.done; }); if (S.me && S.me.done) l = [S.me].concat(l); return l; }
+function filtered(F, ignoreBudget) {
+  var q = F.q.trim().toLowerCase(), b = BUDGET(F.bpos), szOn = Object.keys(F.sizes).filter(function (k) { return F.sizes[k]; });
+  return candidates().filter(function (c) {
+    if (q && (c.name + " " + c.handle + " " + c.city).toLowerCase().indexOf(q) < 0) return false;
+    if (F.niche && c.niche !== F.niche) return false;
+    if (F.net && !c.nets.some(function (n) { return n.p === F.net; })) return false;
+    if (F.city && c.city !== F.city) return false;
+    if (!ignoreBudget && b !== Infinity && c.price[0] > b) return false;
+    if (szOn.length && szOn.indexOf(A.sizeOf(Math.max.apply(null, c.nets.map(function (n) { return n.F; })))) < 0) return false;
+    if (F.minER && c.er * 100 < F.minER) return false;
+    if (F.minScore && c.g / 10 < F.minScore) return false;
+    if (F.verif && !c.nets.some(function (n) { return n.level === "verified"; })) return false;
+    if (F.favs && !S.fav[c.id]) return false;
+    return true;
+  });
+}
+function resultCard(c) {
+  var m = c._m; var fav = S.fav[c.id];
+  return '<div class="card cc" data-act="openCreator" data-id="' + c.id + '"><span class="match">' + m + '% <span class="xs mu" style="font-weight:500">' + t("match_lbl") + '</span></span><div class="row">' + A.avatar(c.av, 54) + '<div style="min-width:0;padding-right:70px"><b class="ell" style="display:block">' + esc(c.name) + '</b><span class="xs mu ell" style="display:block">@' + esc(c.handle) + " · " + esc(c.city) + "</span></div></div>" +
+    '<div class="row wrap" style="gap:6px"><span class="badge vi">' + t("niche_" + c.niche) + "</span>" + c.nets.map(function (n) { return A.logo(n.p, 22); }).join("") + (c.flags.length ? '<span class="badge er">' + ic("warn") + "</span>" : "") + "</div>" +
+    '<div class="nums"><div><b>' + fmt(c.F) + "</b><small>" + t("fol") + "</small></div><div><b>" + A.pct(c.er) + "</b><small>" + t("engagement") + "</small></div><div><b>" + c.g + "</b><small>" + t("creator_score") + "</small></div></div>" +
+    '<div class="row"><div class="sp">' + A.tierBadge(c.g) + '</div><span class="sm b">' + A.priceStr(c) + '</span><button class="favb' + (fav ? " on" : "") + '" data-act="fav" data-id="' + c.id + '" aria-label="fav" style="position:static">' + ic("heart") + "</button></div></div>";
+}
+A.renderResults = function () {
+  var F = S.F, list = filtered(F), base = filtered(F, true), b = BUDGET(F.bpos);
+  list.forEach(function (c) { c._m = matchOf(c, F); });
+  var by = { match: function (a, z) { return z._m - a._m; }, score: function (a, z) { return z.g - a.g; }, er: function (a, z) { return z.er - a.er; }, fol: function (a, z) { return z.F - a.F; }, price: function (a, z) { return a.price[0] - z.price[0]; } }[F.sort];
+  list.sort(by);
+  var avg = list.length ? list.reduce(function (s, c) { return s + c.er; }, 0) / list.length : 0;
+  var fit = base.length ? Math.round(base.filter(function (c) { return b === Infinity || c.price[0] <= b; }).length / base.length * 100) : 0;
+  var el = document.getElementById("kpis"), rs = document.getElementById("results"); if (!el || !rs) return;
+  el.innerHTML = '<div class="card kpi"><small>' + t("matches") + "</small><b>" + list.length + "</b><em>/ " + candidates().length + '</em></div><div class="card kpi"><small>' + t("avg_er_k") + "</small><b>" + A.pct(avg) + '</b></div><div class="card kpi"><small>' + t("budget_fit") + "</small><b>" + fit + "%</b></div>";
+  var shown = list.slice(0, F.limit);
+  rs.innerHTML = list.length ? '<div class="res">' + shown.map(resultCard).join("") + "</div>" + (list.length > shown.length ? '<div class="pager"><span class="mu">' + t("of_n", { a: shown.length, b: list.length }) + '</span><button class="btn" data-act="more">' + t("more") + "</button></div>" : "") : '<div class="card dash" style="text-align:center;padding:40px" ><p class="mu">' + t("none_found") + "</p></div>";
+  var bl = document.getElementById("blabel"); if (bl) bl.textContent = b === Infinity ? t("no_limit") : t("up_to", { x: A.fcfa(b) + " FCFA" });
+};
+A.viewBrand = function () {
+  S.role = "brand"; var F = S.F;
+  var sel = function (id, label, opts, val) { return '<label class="lb">' + label + '<select class="in" data-f="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === val ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>"; };
+  var panel = '<div class="card fpanel"><div class="row"><h3 class="sp">' + ic("search") + "</h3><button class=\"btn sm2\" data-act=\"reset\">" + t("reset") + "</button></div>" +
+    sel("niche", t("f_niche"), [["", t("all")]].concat(A.NICHES.map(function (k) { return [k, t("niche_" + k)]; })), F.niche) +
+    sel("net", t("f_net"), [["", t("all")]].concat(["tiktok", "instagram", "youtube", "facebook"].map(function (k) { return [k, A.NETS[k].label]; })), F.net) +
+    sel("city", t("f_loc"), [["", t("all_f")]].concat(A.CITIES.map(function (k) { return [k, k]; })), F.city) +
+    '<label class="lb"><span class="row">' + t("f_budget") + '<span class="sp"></span><b id="blabel" style="color:var(--ac)"></b></span><input type="range" min="0" max="100" value="' + F.bpos + '" data-f="bpos"></label>' +
+    sel("goal", t("f_goal"), [["aware", t("g_aware")], ["eng", t("g_eng")], ["conv", t("g_conv")]], F.goal) +
+    '<div class="lb">' + t("f_size") + '<div class="flt">' + ["nano", "micro", "mid", "macro"].map(function (k) { return '<button class="chip' + (F.sizes[k] ? " on" : "") + '" data-act="size" data-k="' + k + '">' + t("sz_" + k) + "</button>"; }).join("") + "</div></div>" +
+    '<label class="lb"><span class="row">' + t("f_minER") + '<span class="sp"></span><b id="erl">' + F.minER + "%</b></span>" + '<input type="range" min="0" max="12" step="0.5" value="' + F.minER + '" data-f="minER"></label>' +
+    '<label class="lb"><span class="row">' + t("f_minScore") + '<span class="sp"></span><b id="scl">' + F.minScore + "</b></span>" + '<input type="range" min="0" max="90" step="5" value="' + F.minScore + '" data-f="minScore"></label>' +
+    '<label class="row sm" style="cursor:pointer"><input type="checkbox" data-f="verif"' + (F.verif ? " checked" : "") + "> " + t("f_verif") + '</label><label class="row sm" style="cursor:pointer"><input type="checkbox" data-f="favs"' + (F.favs ? " checked" : "") + "> " + t("f_favs") + "</label></div>";
+  var body = '<div class="pgh"><h1>' + t("brand_title") + "</h1><p>" + t("brand_sub") + '</p></div><div class="searchbar" style="margin-bottom:16px">' + ic("search") + '<input class="in" data-f="q" value="' + esc(F.q) + '" placeholder="' + t("search_ph") + '"></div><div id="kpis" class="grid g3" style="margin-bottom:16px"></div>' +
+    '<div class="sgrid"><div>' + panel + '</div><div><div class="row" style="margin-bottom:12px;justify-content:flex-end"><label class="row sm mu">' + t("f_sort") + ' <select class="in" style="width:auto" data-f="sort">' + [["match", "s_match"], ["score", "s_score"], ["er", "s_er"], ["fol", "s_fol"], ["price", "s_price"]].map(function (o) { return '<option value="' + o[0] + '"' + (F.sort === o[0] ? " selected" : "") + ">" + t(o[1]) + "</option>"; }).join("") + '</select></label></div><div id="results"></div></div></div>';
+  setApp(shell({ nav: brandNav(), top: '<span class="badge ok">' + t("role_brand") + "</span>", foot: '<div class="userbtn" style="cursor:default"><span class="nlogo" style="width:32px;height:32px;background:var(--ac2)">N</span><span class="sp ell b sm">Marque Démo</span></div>', body: body }));
+  A.renderResults();
+};
+})();
+
+/* ===== Linkaro demo : admin, actions, routeur ===== */
+(function () {
+"use strict";
+var A = window.APP, S = A.S, t = A.t, esc = A.esc, ic = A.ic, fmt = A.fmt, go = A.go;
+
+/* ---------- admin : données ---------- */
+var PERMS = {
+  superadmin: ["staff.read", "staff.manage", "creators.read", "creators.suspend", "creators.export", "creators.delete", "metrics.read", "audit.read", "security.read", "logs.read"],
+  ops: ["staff.read", "creators.read", "metrics.read"], support: ["creators.read", "creators.suspend"], tech: ["audit.read", "security.read", "logs.read"]
+};
+var can = function (p) { return PERMS[S.staff].indexOf(p) >= 0; };
+S.adm = { q: "", net: "", status: "", page: 0 }; S.period = 30; S.deleted = {}; S.hist = {};
+S.members = [{ n: "Claire Mbassi", e: "claire@linkaro.com", r: "superadmin", mfa: 1 }, { n: "Hervé Tchinda", e: "herve@linkaro.com", r: "ops", mfa: 1 }, { n: "Nadia Fokou", e: "nadia@linkaro.com", r: "support", mfa: 1 }, { n: "Éric Ndongo", e: "eric@linkaro.com", r: "tech", mfa: 0 }];
+S.invites = [{ e: "nouveau.support@linkaro.com", r: "support", exp: new Date(Date.now() + 2 * 864e5) }];
+var roleLabel = function (r) { return t("r_" + r); };
+function admList() { var l = A.pool().filter(function (c) { return !S.deleted[c.id]; }); if (S.me && S.me.done && !S.deleted.me) l = [S.me].concat(l); return l; }
+function events(c) {
+  var e = [{ at: c.joined, k: "ev_created", who: "creator" }];
+  if (c.done) { e.push({ at: new Date(c.joined.getTime() + 6e4), k: "ev_adult", who: "creator" }, { at: new Date(c.joined.getTime() + 7e4), k: "ev_terms", who: "creator" }); }
+  c.nets.forEach(function (n) { if (n.level === "verified") e.push({ at: n.at, k: "ev_net", x: A.NETS[n.p].label, who: "creator" }); });
+  e.push({ at: c.lastLogin, k: "ev_login", who: "creator" });
+  (S.hist[c.id] || []).forEach(function (h) { e.push(h); });
+  if (c.status === "suspended" && !(S.hist[c.id] || []).length) e.push({ at: new Date(c.lastLogin.getTime() + 36e5), k: "ev_susp", who: "staff", reason: window.L === "en" ? "Artificial engagement report" : "Signalement d'engagement artificiel" });
+  return e.sort(function (a, b) { return b.at - a.at; });
+}
+function adminNav(active) {
+  var pil = [{ title: t("adm_overview"), icon: "dashboard", h: "#/admin", on: active === "ov" }];
+  if (can("metrics.read")) pil.push({ title: t("adm_metrics"), icon: "chart", h: "#/admin/indicateurs", on: active === "met" });
+  if (can("creators.read")) pil.push({ title: t("adm_creators"), icon: "users", h: "#/admin/createurs", on: active === "cr" });
+  var g = [{ label: t("grp_pilot"), items: pil }], tech = [];
+  if (can("audit.read")) tech.push({ title: t("adm_audit"), icon: "clock", soon: 1 });
+  if (can("security.read")) tech.push({ title: t("adm_security"), icon: "shield", soon: 1 });
+  if (can("logs.read")) tech.push({ title: t("adm_logs"), icon: "logs", soon: 1 }, { title: t("adm_jobs"), icon: "logs", soon: 1 });
+  if (tech.length) g.push({ label: t("grp_tech"), items: tech });
+  if (can("staff.read")) g.push({ label: t("grp_team"), items: [{ title: t("adm_team"), icon: "users", h: "#/admin/equipe", on: active === "team" }] });
+  return g;
+}
+function adminShell(active, body) {
+  var top = '<span class="badge ok">' + t("role_admin") + '</span> <select class="in" style="width:auto;display:inline-block;margin-left:8px;padding:7px 28px 7px 10px" data-staff aria-label="' + t("staff_role") + '" title="' + t("staff_role") + '">' + Object.keys(PERMS).map(function (r) { return '<option value="' + r + '"' + (r === S.staff ? " selected" : "") + ">" + roleLabel(r) + "</option>"; }).join("") + "</select>";
+  var foot = '<div class="userbtn" style="cursor:default"><span class="nlogo" style="width:32px;height:32px;background:var(--ac2)">CM</span><span class="sp ell"><b class="sm">Claire Mbassi</b><br><span class="xs mu">' + roleLabel(S.staff) + "</span></span></div>" +
+    '<button class="nv" data-act="go" data-h="#/">' + ic("logout") + "<span>" + t("sign_out") + "</span></button>";
+  A.setApp(A.shell({ nav: adminNav(active), top: top, foot: foot, body: body }));
+}
+var noPerm = function () { return '<div class="card dash" style="text-align:center;padding:40px"><p class="mu">' + t("no_perm") + "</p></div>"; };
+var kpi = function (l, v, e) { return '<div class="card kpi"><small>' + l + "</small><b>" + v + "</b>" + (e ? "<em>" + e + "</em>" : "") + "</div>"; };
+
+A.viewAdmin = function () {
+  S.role = "admin"; var l = admList(), week = Date.now() - 7 * 864e5;
+  var all = []; l.forEach(function (c) { events(c).forEach(function (e) { all.push({ at: e.at, c: c, e: e }); }); }); all.sort(function (a, b) { return b.at - a.at; });
+  var body = '<div class="pgh"><h1>' + t("adm_overview") + "</h1><p>" + t("ov_sub") + "</p></div>";
+  var blocks = "";
+  if (can("metrics.read")) blocks += '<div class="grid g4" style="margin-bottom:16px">' + kpi(t("k_creators"), l.length) + kpi(t("k_new7"), l.filter(function (c) { return c.joined > week; }).length) + kpi(t("k_nets"), l.reduce(function (s, c) { return s + c.nets.filter(function (n) { return n.level === "verified"; }).length; }, 0)) + kpi(t("k_done"), l.filter(function (c) { return c.done; }).length) + "</div>";
+  var g2 = "";
+  if (can("audit.read")) g2 += '<div class="card"><h3 style="margin-bottom:6px">' + t("recent") + '</h3><ul class="feed">' + all.slice(0, 8).map(function (x) { return '<li><span class="dot"></span><span class="sp"><b>' + esc(x.c.name) + "</b> " + t(x.e.k, { x: x.e.x }) + '</span><span class="xs mu">' + A.dateTime(x.at) + "</span></li>"; }).join("") + "</ul></div>";
+  if (can("security.read")) g2 += '<div class="card"><h3 style="margin-bottom:6px">' + t("rec_sec") + '</h3><ul class="feed">' + [["warn", "sec_1", 3], ["critical", "sec_2", 9], ["warn", "sec_3", 26]].map(function (s) { return '<li><span class="dot ' + s[0] + '"></span><span class="sp">' + t(s[1]) + '</span><span class="xs mu">' + (window.L === "en" ? s[2] + " h ago" : "il y a " + s[2] + " h") + "</span></li>"; }).join("") + "</ul></div>";
+  body += blocks + (g2 ? '<div class="grid g2">' + g2 + "</div>" : (blocks ? "" : noPerm()));
+  adminShell("ov", body);
+};
+A.viewMetrics = function () {
+  S.role = "admin"; if (!can("metrics.read")) return adminShell("met", '<div class="pgh"><h1>' + t("adm_metrics") + "</h1></div>" + noPerm());
+  var days = S.period, since = Date.now() - days * 864e5, l = admList().filter(function (c) { return c.joined.getTime() > since; });
+  var created = l.length, done = l.filter(function (c) { return c.done; }).length, two = l.filter(function (c) { return c.nets.length >= 2; }).length;
+  var weekly = days > 30, nb = weekly ? Math.ceil(days / 7) : days, step = weekly ? 7 : 1, buckets = []; for (var i = 0; i < nb; i++) buckets.push(0);
+  l.forEach(function (c) { var idx = nb - 1 - Math.floor((Date.now() - c.joined.getTime()) / (step * 864e5)); if (idx >= 0 && idx < nb) buckets[idx]++; });
+  var mx = Math.max.apply(null, buckets.concat([1]));
+  var bars = '<div class="bars">' + buckets.map(function (v, i) { var d = new Date(Date.now() - (nb - 1 - i) * step * 864e5); return '<i style="height:' + Math.max(2, v / mx * 100) + '%" data-t="' + A.date(d, "medium") + " : " + v + '"></i>'; }).join("") + "</div>";
+  var cnt = function (f) { var m = {}; l.forEach(function (c) { f(c).forEach(function (k) { m[k] = (m[k] || 0) + 1; }); }); return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); };
+  var dist = function (arr, lab) { var m = Math.max.apply(null, arr.map(function (x) { return x[1]; }).concat([1])); return arr.map(function (x) { return '<div class="mrow" style="grid-template-columns:100px 1fr 30px"><span>' + lab(x[0]) + '</span><div class="bar2"><i data-w="' + x[1] / m * 100 + '"></i></div><span>' + x[1] + "</span></div>"; }).join(""); };
+  var fr = function (lab, v, base) { return '<div class="fr"><span>' + lab + '</span><div class="bar2" style="height:12px"><i data-w="' + (base ? v / base * 100 : 0) + '"></i></div><b>' + v + ' <span class="xs mu">' + (base ? Math.round(v / base * 100) : 0) + "%</span></b></div>"; };
+  var body = '<div class="row wrap pgh"><div class="sp"><h1>' + t("adm_metrics") + '</h1></div><div class="row"><span class="sm mu">' + t("period") + "</span>" + [7, 30, 90].map(function (d) { return '<button class="chip' + (S.period === d ? " on" : "") + '" data-act="period" data-d="' + d + '">' + t("d" + d) + "</button>"; }).join("") + "</div></div>" +
+    '<div class="grid" style="gap:16px"><div class="card funnel"><h3>' + t("funnel") + "</h3>" + fr(t("f_created"), created, created) + fr(t("f_done"), done, created) + fr(t("f_two"), two, created) + "</div>" +
+    '<div class="card"><h3 style="margin-bottom:14px">' + t(weekly ? "signups_week" : "signups_day") + "</h3>" + bars + '</div><div class="grid g2"><div class="card"><h3 style="margin-bottom:8px">' + t("by_net") + "</h3>" + dist(cnt(function (c) { return c.nets.map(function (n) { return n.p; }); }), function (k) { return A.NETS[k].label; }) + '</div><div class="card"><h3 style="margin-bottom:8px">' + t("by_niche") + "</h3>" + dist(cnt(function (c) { return [c.niche]; }).slice(0, 7), function (k) { return t("niche_" + k); }) + "</div></div></div>";
+  adminShell("met", body);
+};
+A.viewCreators = function () {
+  S.role = "admin"; if (!can("creators.read")) return adminShell("cr", '<div class="pgh"><h1>' + t("adm_creators") + "</h1></div>" + noPerm());
+  var f = S.adm, q = f.q.trim().toLowerCase();
+  var l = admList().filter(function (c) { return (!q || c.name.toLowerCase().indexOf(q) >= 0) && (!f.net || c.nets.some(function (n) { return n.p === f.net; })) && (!f.status || c.status === f.status); }).sort(function (a, b) { return b.joined - a.joined; });
+  var per = 10, pages = Math.max(1, Math.ceil(l.length / per)); f.page = Math.min(f.page, pages - 1);
+  var rows = l.slice(f.page * per, f.page * per + per).map(function (c) {
+    return '<tr class="rl2" data-act="go" data-h="#/admin/createurs/' + c.id + '"><td><div class="row">' + A.avatar(c.av, 36) + '<div style="min-width:0"><b>' + esc(c.name) + '</b><div class="xs mu">@' + esc(c.handle) + "</div></div></div></td><td><div class=\"row\" style=\"gap:4px\">" + c.nets.map(function (n) { return A.logo(n.p, 22); }).join("") + '</div></td><td class="hm">' + A.date(c.joined, "medium") + '</td><td><span class="badge ' + (c.status === "suspended" ? "er" : "") + '">' + t(c.status === "suspended" ? "suspended" : "active") + '</span></td><td class="hm">' + A.dateTime(c.lastLogin) + "</td></tr>";
+  }).join("");
+  var body = '<div class="pgh"><h1>' + t("adm_creators") + "</h1><p>" + t("total_n", { x: l.length }) + '</p></div><div class="row wrap" style="margin-bottom:14px"><div class="searchbar sp" style="min-width:220px">' + ic("search") + '<input class="in" data-af="q" value="' + esc(f.q) + '" placeholder="' + t("search_name") + '"></div>' +
+    '<select class="in" style="width:auto" data-af="net"><option value="">' + t("all_nets") + "</option>" + ["tiktok", "instagram", "youtube", "facebook"].map(function (k) { return '<option value="' + k + '"' + (f.net === k ? " selected" : "") + ">" + A.NETS[k].label + "</option>"; }).join("") + '</select><select class="in" style="width:auto" data-af="status"><option value="">' + t("all_status") + '</option><option value="active"' + (f.status === "active" ? " selected" : "") + ">" + t("active") + '</option><option value="suspended"' + (f.status === "suspended" ? " selected" : "") + ">" + t("suspended") + "</option></select></div>" +
+    '<div class="card" style="padding:8px 14px"><div class="tblw"><table class="tbl"><thead><tr><th>' + t("c_creator") + "</th><th>" + t("c_networks") + '</th><th class="hm">' + t("c_joined") + "</th><th>" + t("c_status") + '</th><th class="hm">' + t("c_last") + "</th></tr></thead><tbody id=\"cbody\">" + rows + "</tbody></table></div></div>" +
+    '<div class="pager"><span class="mu">' + (f.page + 1) + " / " + pages + '</span><div class="row"><button class="btn sm2" data-act="admPage" data-d="-1"' + (f.page === 0 ? " disabled" : "") + ">" + t("prev") + '</button><button class="btn sm2" data-act="admPage" data-d="1"' + (f.page >= pages - 1 ? " disabled" : "") + ">" + t("nextp") + "</button></div></div>";
+  adminShell("cr", body);
+  if (A._focusAf) { var el = document.querySelector('[data-af="' + A._focusAf + '"]'); if (el) { el.focus(); var v = el.value; el.value = ""; el.value = v; } A._focusAf = null; }
+};
+A.viewCreator = function (id) {
+  S.role = "admin"; if (!can("creators.read")) return adminShell("cr", noPerm());
+  var c = admList().filter(function (x) { return x.id === id; })[0]; if (!c) return go("#/admin/createurs");
+  var masked = c.email ? c.email.replace(/^(.).*(@.*)$/, "$1•••••$2") : null, rev = S.revealed === c.id;
+  var acts = (can("creators.suspend") ? '<button class="btn" data-act="admSuspend" data-id="' + c.id + '">' + (c.status === "suspended" ? t("reactivate") : t("suspend")) + "</button>" : "") + (can("creators.export") ? '<button class="btn" data-act="admExport" data-id="' + c.id + '">' + ic("dl") + t("export") + "</button>" : "") + (can("creators.delete") ? '<button class="btn dg" data-act="admDelete" data-id="' + c.id + '">' + ic("trash") + t("del") + "</button>" : "");
+  var hist = events(c).map(function (e) { return '<li style="display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 0;border-top:1px solid var(--bd);font-size:.86rem;list-style:none"><span class="xs mu" style="width:150px">' + A.dateTime(e.at) + '</span><span class="sp">' + t(e.k, { x: e.x }) + (e.reason ? '<span class="xs mu" style="display:block">' + t("reason") + " : " + esc(e.reason) + "</span>" : "") + '</span><span class="mu">' + t(e.who === "staff" ? "by_staff" : e.who === "creator" ? "by_creator" : "by_system") + "</span></li>"; }).join("");
+  var body = '<button class="btn sm2" style="margin-bottom:16px" data-act="go" data-h="#/admin/createurs">← ' + t("adm_creators") + '</button><div class="row wrap" style="gap:16px;margin-bottom:20px">' + A.avatar(c.av, 60) + '<div class="sp" style="min-width:200px"><h1 style="font-size:1.55rem;font-weight:800" class="row wrap">' + esc(c.name) + ' <span class="badge ' + (c.status === "suspended" ? "er" : "") + '">' + t(c.status === "suspended" ? "suspended" : "active") + '</span></h1><p class="mu">' + t("joined_on", { x: A.date(c.joined) }) + '</p></div><div class="row wrap">' + acts + "</div></div>" +
+    '<div class="grid" style="gap:16px"><div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px" id="cdgrid"><div class="card"><h3 style="margin-bottom:14px">' + t("info") + '</h3><dl class="dl"><div><dt>' + t("email") + "</dt><dd>" + (c.email ? esc(rev ? c.email : masked) + ' <button class="btn sm2" style="margin-left:6px" data-act="admReveal" data-id="' + c.id + '">' + ic("eye") + (rev ? "" : t("reveal")) + "</button>" : '<span class="mu">' + t("no_email") + "</span>") + "</dd></div><div><dt>" + t("adult_c") + "</dt><dd>" + (c.done ? t("confirmed_on", { x: A.date(new Date(c.joined.getTime() + 6e4), "medium") }) : "—") + "</dd></div><div><dt>" + t("terms_c") + "</dt><dd>" + (c.done ? t("v_accepted", { v: "2026-10", x: A.date(new Date(c.joined.getTime() + 7e4), "medium") }) : "—") + "</dd></div><div><dt>" + t("last_login") + "</dt><dd>" + A.dateTime(c.lastLogin) + "</dd></div></dl></div>" +
+    '<div class="card"><h3>' + t("nets_connected") + '</h3><p class="xs mu" style="margin-bottom:8px">' + t("no_tokens") + "</p>" + c.nets.map(function (n) { return '<div class="row" style="padding:10px 0;border-top:1px solid var(--bd)">' + A.logo(n.p, 30) + '<b class="sp">' + A.NETS[n.p].label + '</b><span class="badge ' + (n.level === "verified" ? "ok" : "wa") + '">' + t(n.level === "verified" ? "verified" : "declared") + '</span><span class="xs mu">' + (n.level === "verified" ? fmt(n.F) + " " + t("fol") : "") + " · " + A.date(n.at, "medium") + "</span></div>"; }).join("") + "</div></div>" +
+    '<div class="card"><div class="row wrap"><div class="nlogo" style="width:42px;height:42px;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)">' + ic("chart") + '</div><div class="sp" style="min-width:200px"><b>' + t("stats_card") + '</b><div class="sm mu">' + fmt(c.F) + " " + t("fol") + " · " + t("engagement_s") + " " + A.pct(c.er) + " · " + t("creator_score") + " " + c.g + t("of1000") + '</div></div>' + A.tierBadge(c.g) + '</div></div><div class="card"><h3>' + t("history") + '</h3><p class="xs mu" style="margin-bottom:6px">' + t("history_sub") + '</p><ul style="margin:0;padding:0">' + hist + "</ul></div></div>";
+  adminShell("cr", body);
+  var g = document.getElementById("cdgrid"); if (g && innerWidth < 900) g.style.gridTemplateColumns = "1fr";
+};
+A.T.fr.engagement_s = "engagement"; A.T.en.engagement_s = "engagement";
+A.viewTeam = function () {
+  S.role = "admin"; if (!can("staff.read")) return adminShell("team", '<div class="pgh"><h1>' + t("adm_team") + "</h1></div>" + noPerm());
+  var body = '<div class="pgh"><h1>' + t("team_title") + "</h1><p>" + t("team_sub") + '</p></div><div class="grid" style="gap:16px"><div class="card"><h3 style="margin-bottom:8px">' + t("members", { x: S.members.length }) + "</h3>" + S.members.map(function (m) { return '<div class="row wrap" style="padding:10px 0;border-top:1px solid var(--bd)"><span class="nlogo" style="width:36px;height:36px;background:var(--bd);color:var(--tx);font-size:.8rem;font-weight:700">' + m.n.split(" ").map(function (x) { return x[0]; }).join("") + '</span><div class="sp"><b>' + esc(m.n) + (m.n === "Claire Mbassi" ? ' <span class="xs mu">(' + t("you") + ")</span>" : "") + '</b><div class="xs mu">' + m.e + '</div></div><span class="badge">' + roleLabel(m.r) + '</span><span class="badge ' + (m.mfa ? "ok" : "wa") + '">' + (m.mfa ? t("mfa") : "2FA ?") + "</span></div>"; }).join("") + "</div>" +
+    '<div class="card"><h3 style="margin-bottom:8px">' + t("invitations", { x: S.invites.length }) + "</h3>" + (S.invites.length ? S.invites.map(function (m) { return '<div class="row wrap" style="padding:10px 0;border-top:1px solid var(--bd)"><b class="sp">' + esc(m.e) + '</b><span class="badge">' + roleLabel(m.r) + '</span><span class="xs mu">' + t("expires", { x: A.date(m.exp, "medium") }) + "</span></div>"; }).join("") : '<p class="mu sm">' + t("none_yet") + "</p>") + "</div>" +
+    (can("staff.manage") ? '<div class="card"><h3 style="margin-bottom:12px">' + t("invite_member") + '</h3><div class="row wrap" style="align-items:flex-end"><label class="lb sp" style="min-width:220px">' + t("inv_email") + '<input class="in" id="inv-e" placeholder="prenom@linkaro.com"></label><label class="lb">' + t("inv_role") + '<select class="in" id="inv-r">' + Object.keys(PERMS).map(function (r) { return '<option value="' + r + '">' + roleLabel(r) + "</option>"; }).join("") + '</select></label><button class="btn p" data-act="admInvite">' + ic("userplus") + t("inv_send") + "</button></div></div>" : "") + "</div>";
+  adminShell("team", body);
+};
+
+/* ---------- routeur ---------- */
+function isHome() { return !document.body.classList.contains("in-app"); }
+A.route = function () {
+  var h = (location.hash || "").replace(/^#/, ""); if (h.charAt(0) !== "/") h = "/"; var p = h.split("?")[0];
+  A.closeModal(); S.side = false;
+  if (p === "/" || p === "") { document.body.classList.remove("in-app"); S.role = "visitor"; A.fillRoleSelects(); document.title = window.D[window.L].ttl; window.scrollTo(0, 0); return; }
+  document.body.classList.add("in-app"); document.title = "Linkaro — " + (window.L === "en" ? "Demo" : "Démo");
+  var m;
+  if (p === "/connexion") A.viewLogin();
+  else if (p === "/bienvenue") A.viewWelcome();
+  else if (p === "/mineur") A.viewMinor();
+  else if (p === "/profil") A.viewProfile();
+  else if (p === "/reseaux") A.viewNetworks();
+  else if (p === "/tableau-de-bord") A.viewDashboard();
+  else if (p === "/entreprise") A.viewBrand();
+  else if (p === "/admin") A.viewAdmin();
+  else if (p === "/admin/indicateurs") A.viewMetrics();
+  else if (p === "/admin/createurs") A.viewCreators();
+  else if ((m = p.match(/^\/admin\/createurs\/(.+)$/))) A.viewCreator(decodeURIComponent(m[1]));
+  else if (p === "/admin/equipe") A.viewTeam();
+  else go("#/");
+};
+function setRole(r) {
+  S.role = r;
+  if (r === "visitor") go("#/"); else if (r === "creator") go(S.me ? (S.me.done ? "#/tableau-de-bord" : "#/bienvenue") : "#/connexion"); else if (r === "brand") go("#/entreprise"); else go("#/admin");
+}
+function goHomeAnchor(id) {
+  var f = function () { var e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  if (isHome()) f(); else { go("#/"); setTimeout(f, 60); }
+}
+
+/* ---------- événements ---------- */
+document.addEventListener("click", function (e) {
+  var tg = e.target;
+  var x = tg.closest("[data-x]"); if (x) { e.preventDefault(); A.toast(t("legal_demo")); return; }
+  var a = tg.closest('a[href^="#"]');
+  if (a && !a.getAttribute("href").startsWith("#/")) { var id = a.getAttribute("href").slice(1); e.preventDefault(); if (id) goHomeAnchor(id); return; }
+  var l = tg.closest(".a-l"); if (l) { window.lang(window.L === "en" ? "fr" : "en"); return; }
+  var th = tg.closest(".a-t"); if (th) { var n = window.eff() === "dark" ? "light" : "dark"; window.R.dataset.theme = n; window.put("t", n); window.icon(); return; }
+  var el = tg.closest("[data-act]"); if (!el) return; var d = el.dataset, me = S.me;
+  switch (d.act) {
+    case "nav": case "go": go(d.h); break;
+    case "side": S.side = !S.side; document.getElementById("side").classList.toggle("open", S.side); document.querySelector(".scrim").classList.toggle("open", S.side); break;
+    case "closeModal": A.closeModal(); break;
+    case "signin": A.openConsent(d.p); break;
+    case "consent": A.doConsent(d.p, el); break;
+    case "signout": S.me = null; go("#/connexion"); break;
+    case "saveProfile": var hv = document.getElementById("f-handle"); if (hv && hv.value.trim()) me.handle = hv.value.trim().replace(/^@/, ""); go("#/reseaux"); break;
+    case "linkMode": S.linkMode[d.p] = true; A.viewNetworks(); break;
+    case "addLink": var inp = document.getElementById("lk-" + d.p); A.addNetwork(me, d.p, "declared", inp && inp.value.trim() ? inp.value.trim() : null); S.linkMode[d.p] = false; A.viewNetworks(); break;
+    case "connectNet": S.busy[d.p] = 1; A.viewNetworks(); setTimeout(function () { S.busy[d.p] = 0; A.addNetwork(me, d.p, "verified"); A.viewNetworks(); }, 900); break;
+    case "finishOnboarding": me.done = true; S.linkMode = {}; go("#/tableau-de-bord"); break;
+    case "seeAsBrand": A.openProfile(me, true); break;
+    case "upgradeNet": var old = me.nets[+d.i]; S.busy[old.p] = 1; A.viewDashboard(); setTimeout(function () { S.busy[old.p] = 0; me.nets.splice(+d.i, 1); A.addNetwork(me, old.p, "verified"); A.toast(t("added_ok")); A.viewDashboard(); }, 900); break;
+    case "linkNet": S.busy[d.p] = 1; A.viewDashboard(); setTimeout(function () { S.busy[d.p] = 0; A.addNetwork(me, d.p, "verified"); A.toast(t("added_ok")); A.viewDashboard(); }, 900); break;
+    case "size": S.F.sizes[d.k] = !S.F.sizes[d.k]; S.F.limit = 12; A.viewBrand(); break;
+    case "reset": S.F = { q: "", niche: "", net: "", city: "", bpos: 100, goal: "eng", sizes: {}, minER: 0, minScore: 0, verif: false, favs: false, sort: "match", limit: 12 }; A.viewBrand(); break;
+    case "more": S.F.limit += 12; A.renderResults(); break;
+    case "openCreator": var c = A.findCreator(d.id); if (c) A.openProfile(c, false); break;
+    case "fav": var id2 = d.id; S.fav[id2] = !S.fav[id2]; if (A.modalState) A.renderProfile(); if (document.getElementById("results")) A.renderResults(); break;
+    case "invite": A.toast(t("invite_sent", { x: A.findCreator(d.id).name })); break;
+    case "contact": A.toast(t("contact_sent", { x: A.findCreator(d.id).name })); break;
+    case "profTab": A.modalState.i = +d.i; A.renderProfile(); break;
+    case "period": S.period = +d.d; A.viewMetrics(); break;
+    case "admPage": S.adm.page += +d.d; A.viewCreators(); break;
+    case "admReveal": S.revealed = S.revealed === d.id ? null : d.id; A.viewCreator(d.id); break;
+    case "admSuspend": var cc = A.findCreator(d.id), sus = cc.status !== "suspended"; cc.status = sus ? "suspended" : "active"; (S.hist[cc.id] = S.hist[cc.id] || []).push({ at: new Date(), k: sus ? "ev_susp" : "ev_login", who: "staff", reason: sus ? "Démo" : null }); A.toast(t(sus ? "done_susp" : "done_react")); A.viewCreator(cc.id); break;
+    case "admExport": var ec = A.findCreator(d.id), blob = new Blob([JSON.stringify({ id: ec.id, name: ec.name, handle: ec.handle, city: ec.city, niche: ec.niche, joined: ec.joined, networks: ec.nets.map(function (n) { return { network: n.p, level: n.level, followers: n.F, handle: n.handle }; }), score: ec.g }, null, 2)], { type: "application/json" }), u = URL.createObjectURL(blob), ax = document.createElement("a"); ax.href = u; ax.download = "linkaro-export-" + ec.handle + ".json"; document.body.appendChild(ax); ax.click(); ax.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 500); A.toast(t("done_exp")); break;
+    case "admDelete": var dc = A.findCreator(d.id); A.modal("<h3 style=\"font-size:1.2rem;margin-bottom:8px\">" + t("confirm_del", { x: esc(dc.name) }) + "</h3><p class=\"mu sm\">" + t("confirm_del_t") + '</p><div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" data-act="closeModal">' + t("cancel") + '</button><button class="btn dg" data-act="admDeleteOk" data-id="' + dc.id + '">' + t("confirm") + "</button></div>"); break;
+    case "admDeleteOk": S.deleted[d.id] = 1; A.closeModal(); A.toast(t("done_del")); go("#/admin/createurs"); break;
+    case "admInvite": var ie = document.getElementById("inv-e"), ir = document.getElementById("inv-r"); S.invites.push({ e: (ie.value.trim() || "invite@exemple.com"), r: ir.value, exp: new Date(Date.now() + 2 * 864e5) }); A.toast(t("inv_done")); A.viewTeam(); break;
+  }
+});
+A.findCreator = function (id) { if (id === "me") return S.me; return A.pool().filter(function (c) { return c.id === id; })[0] || (S.me && S.me.id === id ? S.me : null); };
+document.addEventListener("input", function (e) {
+  var f = e.target.dataset; if (f.f) {
+    var F = S.F; if (f.f === "q") F.q = e.target.value; else if (f.f === "bpos") F.bpos = +e.target.value; else if (f.f === "minER") { F.minER = +e.target.value; document.getElementById("erl").textContent = F.minER + "%"; } else if (f.f === "minScore") { F.minScore = +e.target.value; document.getElementById("scl").textContent = F.minScore; } else return;
+    F.limit = 12; A.renderResults();
+  } else if (f.af === "q") { S.adm.q = e.target.value; S.adm.page = 0; A._focusAf = "q"; A.viewCreators(); }
+});
+document.addEventListener("change", function (e) {
+  var el = e.target, f = el.dataset;
+  if (el.hasAttribute("data-rolesel")) { setRole(el.value); return; }
+  if (el.hasAttribute("data-staff")) { S.staff = el.value; A.route(); return; }
+  if (f.f) { var F = S.F; if (["niche", "net", "city", "goal", "sort"].indexOf(f.f) >= 0) F[f.f] = el.value; else if (f.f === "verif" || f.f === "favs") F[f.f] = el.checked; else return; F.limit = 12; A.renderResults(); }
+  else if (f.af) { S.adm[f.af] = el.value; S.adm.page = 0; A.viewCreators(); }
+  else if (el.name === "persona") { document.querySelectorAll("#modal .opt").forEach(function (o) { o.classList.toggle("on", o.querySelector("input").checked); }); }
+});
+
+/* ---------- langue / init ---------- */
+var _lang = window.lang;
+window.lang = function (l) { _lang(l); A.fillRoleSelects(); if (!isHome()) { var m = A.modalState; A.route(); if (m) { A.modalState = m; A.renderProfile(); } } };
+window.addEventListener("hashchange", A.route);
+A.fillRoleSelects(); A.route(); if (window.icon) window.icon();
+})();
+
+</script>
+</body>
 </html>
